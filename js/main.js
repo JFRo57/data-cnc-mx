@@ -695,7 +695,7 @@ const EN_HOME_ATTR_I18N = {
     'demo.mapTitle': 'DATA CNC MX showroom location in Iztapalapa'
   },
   aria: {
-    'nav.brandAria': 'DATA CNC MX - Go to homepage',
+    'nav.brandAria': 'DATA Laser - Go to homepage',
     'nav.menuAria': 'Main menu',
     'nav.megaAria': 'Equipment catalog and divisions',
     'nav.themeAria': 'Switch between light and dark theme',
@@ -766,11 +766,11 @@ const EN_HOME_ATTR_I18N = {
     'lightbox.closeAria': 'Close zoomed view'
   },
   alt: {
-    'brand.logoAlt': 'Official DATA CNC logo',
+    'brand.logoAlt': 'Official DATA Laser logo',
     'brand.laserAlt': 'DATA Laser logo',
     'brand.cncAlt': 'DATA CNC logo',
     'brand.flameAlt': 'DATA Flame logo',
-    'footer.logoAlt': 'Official DATA CNC MX logo',
+    'footer.logoAlt': 'Official DATA Laser logo',
     'hero.slide0Alt': 'DATA CNC RL Series fiber laser welder with torch, touchscreen, and automatic wire feeder',
     'hero.slide1Alt': 'DATA CNC 4x10 flatbed laser cutter',
     'hero.slide2Alt': 'DATA CNC RA Series portable air-cooled laser welder',
@@ -2047,8 +2047,8 @@ const PRODUCTS_DATA = [
   {
     id: 'compresor-tornillo',
     category: 'compresores',
-    divisionName: 'DATA CNC',
-    divisionLogo: 'assets/images/logo-data-cnc.png',
+    divisionName: 'DATA Laser',
+    divisionLogo: 'assets/images/logo-data-laser.png',
     fichaUrl: 'ficha-compresor-tornillo.html',
     categoryUrl: 'compresores.html',
     name: 'Compresor de Tornillo Rotativo 15 kW / 16 bar',
@@ -2077,8 +2077,8 @@ const PRODUCTS_DATA = [
   {
     id: 'pintura-hornos',
     category: 'pintura',
-    divisionName: 'DATA Flame',
-    divisionLogo: 'assets/images/logo-data-flame.png',
+    divisionName: 'DATA Laser',
+    divisionLogo: 'assets/images/logo-data-laser.png',
     fichaUrl: 'ficha-data-flame.html',
     categoryUrl: 'data-flame.html',
     name: 'Sistema DATA FLAME: Pintura Electrostática y Hornos',
@@ -2105,8 +2105,8 @@ const PRODUCTS_DATA = [
   {
     id: 'data-protect',
     category: 'soporte',
-    divisionName: 'DATA CNC',
-    divisionLogo: 'assets/images/logo-data-cnc.png',
+    divisionName: 'DATA Laser',
+    divisionLogo: 'assets/images/logo-data-laser.png',
     fichaUrl: 'respaldo-tecnico.html',
     categoryUrl: 'index.html#data-protect',
     name: 'Soporte técnico y servicio técnico',

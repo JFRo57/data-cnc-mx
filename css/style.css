@@ -6314,13 +6314,6 @@ button:disabled, .btn[aria-disabled="true"] { cursor:not-allowed; box-shadow:non
   border-color: #a7c8b8;
   color: #fff;
 }
-.hero-showcase .hero-showcase-guarantee {
-  width: fit-content;
-  padding: .65rem .8rem;
-  border-radius: 8px;
-  background: #121a18;
-  font-size: .875rem;
-}
 @media (min-width: 768px) {
   .hero-slide--compressor img,
   .hero-slide--flame img {
