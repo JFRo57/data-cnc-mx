@@ -6334,3 +6334,54 @@ button:disabled, .btn[aria-disabled="true"] { cursor:not-allowed; box-shadow:non
     transform-origin: center;
   }
 }
+
+/* Acerca el compresor al bloque de texto sin aumentar su escala. */
+@media (min-width: 1024px) {
+  .hero-slide--compressor img {
+    left: clamp(-20rem, -16vw, -8rem);
+  }
+}
+
+/* Integra los bordes de las fotos con el fondo del carrusel. */
+@media (min-width: 768px) {
+  .hero-slide--compressor img,
+  .hero-slide--flame img {
+    -webkit-mask-image:
+      linear-gradient(90deg, transparent, #000 24%, #000 94%, transparent),
+      linear-gradient(180deg, transparent, #000 18%, #000 78%, transparent);
+    mask-image:
+      linear-gradient(90deg, transparent, #000 24%, #000 94%, transparent),
+      linear-gradient(180deg, transparent, #000 18%, #000 78%, transparent);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+  }
+}
+
+/* Mantiene el equipo de pintura junto al texto, dentro de la composición. */
+@media (min-width: 1024px) {
+  .hero-slide--flame img {
+    left: clamp(-26rem, -22vw, -12rem);
+  }
+}
+
+/* Contraste de la tarjeta del menú en ambos temas. */
+.mega-featured-card,
+.mega-featured-card h4 { color: var(--text-main); }
+.mega-featured-card p { color: var(--text-muted); }
+.mega-featured-card .badge {
+  background: var(--bg-secondary);
+  color: var(--text-main);
+  border-color: var(--border-subtle);
+}
+
+/* El banner conserva una superficie oscura al cambiar el tema de la página. */
+.hero-showcase #hero-slide-demo {
+  --button-bg: #121a18;
+  --button-hover: #253d32;
+  --button-down: #1c3028;
+  --button-text: #f1f5f9;
+  --button-border: #a7c8b8;
+  --action-text: #f1f5f9;
+}
+.hero-showcase .guarantee-item { color: #f1f5f9; }
+.hero-showcase .guarantee-item svg { color: #a7c8b8; }
