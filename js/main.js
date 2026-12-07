@@ -6,19 +6,19 @@ function getCurrentLang() {
 const PAGE_TITLE_EN = {
   'index.html': 'DATA CNC MX | Industrial CNC Laser Machinery Sales & Support in Mexico',
   'equipos.html': 'CNC & Laser Machinery Catalog | DATA CNC MX',
-  'soldadura-laser.html': '3-in-1 & Portable Fiber Laser Welders | DATA CNC MX',
-  'corte-laser.html': '4x10 Flatbed Fiber Laser Cutters | DATA CNC MX',
+  'soldadura-laser.html': '4-in-2 & Portable Fiber Laser Welders | DATA CNC MX',
+  'corte-laser.html': '5x10 Flatbed Fiber Laser Cutters | DATA CNC MX',
   'compresores.html': 'Rotary Screw Air Compressors with Integrated Dryer | DATA CNC MX',
   'data-flame.html': 'DATA FLAME Line · Powder Coating & Curing Ovens | DATA CNC MX',
   'respaldo-tecnico.html': 'Technical Support & DATA PROTECT Plan | DATA CNC MX',
   'demostracion.html': 'Book Your Live Technical Demo | DATA CNC MX',
   'nosotros.html': 'About Us · DATA CNC MX | DATA CNC MX',
   'contacto.html': 'Contact & Quotes · DATA CNC MX | DATA CNC MX',
-  'ficha-soldadora-rl.html': 'Datasheet: 3-in-1 Laser Welder RL | DATA CNC MX',
+  'ficha-soldadora-rl.html': 'Datasheet: 4-in-2 Laser Welder RL | DATA CNC MX',
   'ficha-soldadora-ra.html': 'Datasheet: Portable Air-Cooled Laser Welder RA | DATA CNC MX',
-  'ficha-cortadora-4x10.html': 'Datasheet: 4x10 Flatbed Laser Cutter | DATA CNC MX',
+  'ficha-cortadora-4x10.html': 'Datasheet: 5x10 Flatbed Laser Cutter | DATA CNC MX',
   'ficha-compresor-tornillo.html': 'Datasheet: Screw Air Compressor with Dryer | DATA CNC MX',
-  'ficha-data-flame.html': 'Datasheet: DATA FLAME Powder Coating & Ovens | DATA CNC MX'
+  'ficha-data-flame.html': 'Datasheet: DATA FLAME Powder Coating, Ovens & Burners | DATA CNC MX'
 };
 
 const EN_HOME_I18N = {
@@ -26,9 +26,9 @@ const EN_HOME_I18N = {
   'nav.equipment': 'Equipment',
   'mega.laser.tag': 'Fiber Optic',
   'mega.weld.title': 'Laser Welders',
-  'mega.weld.desc': '3-in-1 RL (Chiller) & Portable RA (Air)',
+  'mega.weld.desc': '4-in-2 RL (Chiller) & Portable RA (Air)',
   'mega.cut.title': 'Flatbed Laser Cutting',
-  'mega.cut.desc': '4x10 Table (1500 x 3000 mm / 1.5 to 12 kW)',
+  'mega.cut.desc': '5x10 Table (1500 x 3000 mm / 1.5 to 12 kW)',
   'mega.cnc.tag': 'Control & Power',
   'mega.comp.title': 'Screw Air Compressors',
   'mega.comp.desc': '10 - 50 HP with 24/7 refrigerated dryer',
@@ -56,7 +56,7 @@ const EN_HOME_I18N = {
   'hero.g2': 'Local technical support',
   'hero.g3': 'On-site operator training',
   'hero.tab.0': 'RL Welder',
-  'hero.tab.1': '4×10 Cutter',
+  'hero.tab.1': '5×10 Cutter',
   'hero.tab.2': 'RA Welder',
   'hero.tab.3': '16 bar Compressor',
   'hero.tab.4': 'DATA Flame',
@@ -94,7 +94,7 @@ const EN_HOME_I18N = {
   'calc.title': 'Parameter Calculator: Material, Thickness & Speed',
   'calc.step1': '1. Laser Process',
   'calc.mode.weld': 'Handheld Welding (RL / RA Series)',
-  'calc.mode.cut': '4×10 CNC Cutting (Flatbed)',
+  'calc.mode.cut': '5×10 CNC Cutting (Flatbed)',
   'calc.step2': '2. Material',
   'calc.mat.inox': 'Stainless Steel',
   'calc.mat.carbon': 'Carbon Steel',
@@ -142,8 +142,8 @@ const EN_HOME_I18N = {
   'qq.form.nameLabel': 'Full name *',
   'qq.form.phoneLabel': 'WhatsApp or phone *',
   'qq.form.machineLabel': 'Equipment of interest',
-  'qq.opt.rl': '3-in-1 Laser Welder RL',
-  'qq.opt.cut': '4×10 Flatbed Laser Cutter',
+  'qq.opt.rl': '4-in-2 Laser Welder RL',
+  'qq.opt.cut': '5×10 Flatbed Laser Cutter',
   'qq.opt.ra': 'Portable Laser Welder RA',
   'qq.opt.comp': 'Screw Compressor 15 kW · 16 bar',
   'qq.opt.flame': 'Powder Coating & Curing Ovens',
@@ -153,10 +153,10 @@ const EN_HOME_I18N = {
   'footer.desc': 'Leaders in import, sales, commissioning, and preventive/corrective maintenance of industrial laser and CNC machinery in Mexico.',
   'footer.cert': 'Official DATA PROTECT Plan: Factory warranty and parts stocked in Mexico.',
   'footer.col1': 'Divisions',
-  'footer.col1.l1': 'DATA Laser · 3-in-1 Welders',
-  'footer.col1.l2': 'DATA Laser · 4x10 Flatbed Cutting',
+  'footer.col1.l1': 'DATA Laser · 4-in-2 Welders',
+  'footer.col1.l2': 'DATA Laser · 5x10 Flatbed Cutting',
   'footer.col1.l3': 'DATA CNC · Screw Compressors',
-  'footer.col1.l4': 'DATA Flame · Coating & Ovens',
+  'footer.col1.l4': 'DATA Flame · Coating, Ovens & Burners',
   'footer.col1.l5': 'Full Equipment Catalog',
   'footer.col2': 'Support & Demos',
   'footer.col2.l1': 'Book a Live Demo',
@@ -182,9 +182,9 @@ const EN_HOME_I18N = {
   'bc.demo': 'Live Demo',
   'bc.about': 'About Us',
   'bc.contact': 'Contact',
-  'bc.fichaRl': '3-in-1 Welder RL',
+  'bc.fichaRl': '4-in-2 Welder RL',
   'bc.fichaRa': 'Portable Welder RA',
-  'bc.fichaCut': '4x10 Cutter',
+  'bc.fichaCut': '5x10 Cutter',
   'bc.fichaComp': 'Screw Compressor',
   'bc.fichaFlame': 'Coating & Ovens',
 
@@ -201,7 +201,7 @@ const EN_HOME_I18N = {
   'eq.title': 'Industrial Machinery & CNC Equipment in Mexico',
   'eq.div1.badge': 'Fiber Optic',
   'eq.div1.title': 'Laser Welders & Cutters',
-  'eq.div1.desc': '3-in-1 RL units (water-cooled), portable RA air-cooled welders, and 4x10 flatbed cutting tables.',
+  'eq.div1.desc': '4-in-2 RL units (water-cooled), portable RA air-cooled welders, and 5x10 flatbed cutting tables.',
   'eq.div2.badge': 'Pneumatic Systems',
   'eq.div2.title': 'Screw Compressors',
   'eq.div2.desc': 'Continuous 10 to 50 HP modules with integrated 16 bar refrigerated dryer for laser cutting.',
@@ -222,8 +222,8 @@ const EN_HOME_I18N = {
   'weld.desc': 'Replace conventional TIG and MIG processes with high-speed laser welding: deep penetration, minimal heat-affected zone, and clean slag-free seams. Available with industrial water chiller cooling or forced-air cooling for high mobility.',
   'weld.secSub': 'Available Models',
   'weld.secTitle': 'Choose the cooling technology for your operation',
-  'weld.c1.tag': 'Fiber Optic / 3-in-1',
-  'weld.c1.title': '3-in-1 Laser Welder RL (Water-Cooled)',
+  'weld.c1.tag': 'Fiber Optic / 4-in-2',
+  'weld.c1.title': '4-in-2 Laser Welder RL (Water-Cooled)',
   'weld.c1.desc': 'Welds, removes rust, and cuts thin sheet metal in one machine for continuous heavy-duty industrial work.',
   'weld.c1.s1': 'Industrial chiller with dual thermal control (torch and laser source)',
   'weld.c1.s2': 'Double-wobble welding torch and automatic wire feeder included',
@@ -259,10 +259,10 @@ const EN_HOME_I18N = {
 
   // corte-laser.html
   'cut.badge': 'CNC LASER CUTTING',
-  'cut.title': '4x10 Flatbed Fiber Laser Cutters',
-  'cut.desc': 'Standard 4x10 ft (1500 x 3000 mm) working bed. High-dynamic servo motors, CypCut CNC control, and capacitive anti-collision cutting head.',
+  'cut.title': '5x10 Flatbed Fiber Laser Cutters',
+  'cut.desc': 'Standard 5x10 ft (1500 x 3000 mm) working bed. High-dynamic servo motors, CypCut CNC control, and capacitive anti-collision cutting head.',
   'cut.c.tag': 'CNC Laser Cutting',
-  'cut.c.title': 'DATA-CUT 4x10 Pro Flatbed Laser Cutter',
+  'cut.c.title': 'DATA-CUT 5x10 Pro Flatbed Laser Cutter',
   'cut.c.desc': 'Millimeter accuracy (±0.03 mm) and rapid positioning speeds up to 100 m/min for high-speed sheet and thick plate cutting.',
   'cut.h.l1': 'Work Area',
   'cut.h.l2': 'Acceleration',
@@ -310,11 +310,11 @@ const EN_HOME_I18N = {
 
   // data-flame.html
   'flame.badge': 'THERMAL FINISHING',
-  'flame.title': 'DATA FLAME Line: Powder Coating & Ovens',
+  'flame.title': 'DATA FLAME Line: Powder Coating, Ovens & Burners',
   'flame.desc': 'Application booths with 98% cyclone powder recovery and high-efficiency curing ovens for metal parts, profiles, and industrial assemblies.',
   'flame.c.tag': 'Industrial Finishing',
   'flame.c.power': 'Gas / Electric',
-  'flame.c.title': 'DATA FLAME Integrated System: Coating Booth & Oven',
+  'flame.c.title': 'DATA FLAME Integrated System: Coating Booth, Oven & Burners',
   'flame.c.desc': '100 kV cascade electrostatic spray gun, cyclone filtration booth, and forced hot-air recirculation curing oven.',
   'flame.h.l1': 'Gun Voltage',
   'flame.h.l2': 'Oven Temperature',
@@ -373,9 +373,9 @@ const EN_HOME_I18N = {
   'demo.phoneLabel': 'Phone / WhatsApp *',
   'demo.machineLabel': 'Equipment to test *',
   'demo.machineOpt0': 'Select equipment...',
-  'demo.machineOpt1': '3-in-1 Laser Welder RL (Chiller)',
+  'demo.machineOpt1': '4-in-2 Laser Welder RL (Chiller)',
   'demo.machineOpt2': 'Portable Laser Welder RA (Air)',
-  'demo.machineOpt3': '4x10 Flatbed Laser Cutter',
+  'demo.machineOpt3': '5x10 Flatbed Laser Cutter',
   'demo.machineOpt4': '16 bar Screw Compressor',
   'demo.machineOpt5': 'DATA FLAME Coating & Oven',
   'demo.typeLabel': 'Format *',
@@ -434,9 +434,9 @@ const EN_HOME_I18N = {
   'cont.phoneLabel': 'Phone / WhatsApp *',
   'cont.equipLabel': 'Equipment of Interest *',
   'cont.equipOpt0': 'Select equipment...',
-  'cont.equipOpt1': '3-in-1 Laser Welder RL (1500W - 3000W)',
+  'cont.equipOpt1': '4-in-2 Laser Welder RL (1500W - 6000W)',
   'cont.equipOpt2': 'Portable Laser Welder RA (800W - 1500W)',
-  'cont.equipOpt3': '4x10 Flatbed Laser Cutter (1.5 kW - 12 kW)',
+  'cont.equipOpt3': '5x10 Flatbed Laser Cutter (1.5 kW - 12 kW)',
   'cont.equipOpt4': 'Rotary Screw Compressor (10 - 50 HP)',
   'cont.equipOpt5': 'DATA FLAME Coating & Oven System',
   'cont.equipOpt6': 'Consumables & DATA PROTECT Plan',
@@ -453,8 +453,8 @@ const EN_HOME_I18N = {
   'cont.submit': 'Prepare WhatsApp Request',
 
   // ficha-soldadora-rl.html
-  'frl.badge': '3-IN-1 FIBER OPTIC TECHNOLOGY',
-  'frl.title': '3-in-1 Laser Welder RL (Water-Cooled)',
+  'frl.badge': '4-IN-2 FIBER OPTIC TECHNOLOGY',
+  'frl.title': '4-in-2 Laser Welder RL (Water-Cooled)',
   'frl.subtitle': 'Welds, cleans rust, and cuts thin sheet metal at high speed with zero heat distortion. Integrated industrial chiller with dual temperature control for continuous production shifts.',
   'frl.galBadge': 'RL Unit + Wire Feeder',
   'frl.t1': '3/4 View',
@@ -496,7 +496,7 @@ const EN_HOME_I18N = {
   'frl.up7': 'Up to 7.0 mm',
   'frl.up8': 'Up to 8.0 mm',
   'frl.sideTag': 'Immediate Availability',
-  'frl.sideTitle': 'RL 3-in-1 Series',
+  'frl.sideTitle': 'RL 4-in-2 Series',
   'frl.sideDesc': 'Pickup at our CDMX Showroom or insured shipping nationwide.',
   'frl.hl1': 'Power',
   'frl.hl2': 'Cooling',
@@ -555,11 +555,11 @@ const EN_HOME_I18N = {
   'fra.protDesc': 'Certified technical support, stocked consumables, and guaranteed parts availability.',
 
   // ficha-cortadora-4x10.html
-  'fcut.badge': 'INDUSTRIAL CNC CUTTING · 4X10 FORMAT',
-  'fcut.title': 'DATA-CUT 4x10 Pro Flatbed Laser Cutter',
-  'fcut.subtitle': 'Effective working area of 1500 x 3000 mm. Aerospace aluminum gantry, high-inertia Yaskawa/Inovance servos, CypCut nesting software, and capacitive autofocus cutting head.',
+  'fcut.badge': 'CNC LASER CUTTING · 5X10 FORMAT',
+  'fcut.title': 'DATA-CUT 5x10 Pro Flatbed Laser Cutter',
+  'fcut.subtitle': 'Effective working area of 1500 x 3000 mm. High-inertia Yaskawa/Inovance servos, CypCut nesting software, and capacitive autofocus cutting head.',
   'fcut.galBadge': 'Complete System',
-  'fcut.t2': '4×10 Bed',
+  'fcut.t2': '5×10 Bed',
   'fcut.t3': 'Illustrative View',
   'fcut.t4': 'Cutting Process',
   'fcut.t5': 'Applications',
@@ -631,7 +631,7 @@ const EN_HOME_I18N = {
 
   // ficha-data-flame.html
   'fflame.badge': 'INDUSTRIAL FINISHING · 250°C CURING',
-  'fflame.title': 'DATA FLAME System: Powder Coating & Ovens',
+  'fflame.title': 'DATA FLAME System: Powder Coating, Ovens & Burners',
   'fflame.subtitle': 'Solvent-free finishes with maximum adhesion and uniform curing. 100 kV high-voltage cascade spray gun, 98% cyclone recovery booth, and forced-convection ovens.',
   'fflame.galBadge': 'DATA Flame Unit',
   'fflame.t1': 'Front View',
@@ -703,12 +703,12 @@ const EN_HOME_ATTR_I18N = {
     'nav.bcAria': 'Breadcrumb',
     'hero.regionAria': 'DATA CNC MX featured equipment',
     'hero.slide0Aria': '1 of 5: RL Series Laser Welder with Wire Feeder',
-    'hero.slide1Aria': '2 of 5: 4x10 Flatbed Laser Cutter',
+    'hero.slide1Aria': '2 of 5: 5x10 Flatbed Laser Cutter',
     'hero.slide2Aria': '3 of 5: RA Series Laser Welder',
     'hero.slide3Aria': '4 of 5: 15 kW 16 bar Screw Compressor',
     'hero.slide4Aria': '5 of 5: Powder Coating and Curing Ovens',
-    'hero.dot0Aria': '3-in-1 Laser Welder RL Series',
-    'hero.dot1Aria': '4x10 Flatbed Laser Cutter',
+    'hero.dot0Aria': '4-in-2 Laser Welder RL Series',
+    'hero.dot1Aria': '5x10 Flatbed Laser Cutter',
     'hero.dot2Aria': 'RA Series Laser Welder (Air-Cooled)',
     'hero.dot3Aria': 'Screw Compressor 15 kW · 16 bar',
     'hero.dot4Aria': 'DATA Flame Powder Coating & Ovens',
@@ -747,8 +747,8 @@ const EN_HOME_ATTR_I18N = {
     'fra.th2Aria': 'Side view with mounted laser gun',
     'fra.th3Aria': 'Power input and side panel',
     'fra.th4Aria': 'Front view with emergency stop and key switch',
-    'fcut.th0Aria': '3/4 view of the 4x10 flatbed laser cutter',
-    'fcut.th1Aria': 'Side view of the 4x10 cutting bed',
+    'fcut.th0Aria': '3/4 view of the 5x10 flatbed laser cutter',
+    'fcut.th1Aria': 'Side view of the 5x10 cutting bed',
     'fcut.th2Aria': 'Illustrative view of cutter and control station',
     'fcut.th3Aria': 'Illustration of laser head cutting sheet metal',
     'fcut.th4Aria': 'Industrial metal cutting applications',
@@ -772,13 +772,13 @@ const EN_HOME_ATTR_I18N = {
     'brand.flameAlt': 'DATA Flame logo',
     'footer.logoAlt': 'Official DATA Laser logo',
     'hero.slide0Alt': 'DATA CNC RL Series fiber laser welder with torch, touchscreen, and automatic wire feeder',
-    'hero.slide1Alt': 'DATA CNC 4x10 flatbed laser cutter',
+    'hero.slide1Alt': 'DATA CNC 5x10 flatbed laser cutter',
     'hero.slide2Alt': 'DATA CNC RA Series portable air-cooled laser welder',
     'hero.slide3Alt': 'DATA CNC 15 kW 16 bar rotary screw compressor with refrigerated dryer and air receiver tank',
     'hero.slide4Alt': 'DATA Flame powder coating equipment',
-    'weld.c1ImgAlt': '3-in-1 Laser Welder RL with Chiller and Wire Feeder',
+    'weld.c1ImgAlt': '4-in-2 Laser Welder RL with Chiller and Wire Feeder',
     'weld.c2ImgAlt': 'Air-Cooled Laser Welder RA',
-    'cut.imgAlt': '4x10 Flatbed Laser Cutter',
+    'cut.imgAlt': '5x10 Flatbed Laser Cutter',
     'comp.imgAlt': 'DATA CNC 15 kW 16 bar Screw Compressor with Air Dryer',
     'flame.imgAlt': 'DATA Flame Powder Coating Booth & Oven',
     'prot.badgeAlt': 'Official DATA PROTECT emblem',
@@ -789,7 +789,7 @@ const EN_HOME_ATTR_I18N = {
     'about.g3Alt': 'Operator working on a metal part',
     'frl.mainAlt': 'DATA CNC RL Series laser welder with integrated chiller and wire feeder',
     'fra.mainAlt': 'DATA CNC RA Series portable air-cooled welder',
-    'fcut.mainAlt': 'Full view of the 4x10 flatbed laser cutter',
+    'fcut.mainAlt': 'Full view of the 5x10 flatbed laser cutter',
     'fcomp.mainAlt': 'DATA CNC 15 kW 16 bar rotary screw compressor with dryer and receiver tank',
     'fflame.mainAlt': 'DATA Flame electrostatic powder coating equipment',
     'lightbox.imgAlt': 'Zoomed image'
@@ -1461,10 +1461,10 @@ function initCoverageMap() {
 // ==========================================================================
 const HERO_SHOWCASE_SLIDES = [
   {
-    kicker: 'DATA Laser · Fibra Óptica 3 en 1',
-    titleLines: ['Soldadora Láser', '3 en 1 Serie RL'],
+    kicker: 'DATA Laser · Fibra Óptica 4 en 2',
+    titleLines: ['Soldadora Láser', '4 en 2 Serie RL'],
     desc: 'Suelda, corta y limpia con chiller integrado, panel táctil superior y alimentador automático de alambre. Acabado sin reprocesos y respaldo local en México.',
-    power: '1500W – 3000W',
+    power: '1500W – 6000W',
     app: 'Chiller + Alimentador',
     model: 'RL-1500 / RL-2000 / RL-3000',
     sub: 'Fuente láser + chiller + alimentador de alambre automático',
@@ -1474,13 +1474,13 @@ const HERO_SHOWCASE_SLIDES = [
   },
   {
     kicker: 'DATA Laser · Corte CNC láser',
-    titleLines: ['Cortadora Láser', 'Cama Plana 4×10'],
+    titleLines: ['Cortadora Láser', 'Cama Plana 5×10'],
     desc: 'Mesa de trabajo de 1500 × 3000 mm con cabezal autofocus y software CypCut para corte de placa y lámina de alta velocidad.',
     power: '1.5 kW – 12 kW',
     app: 'Carbón · Inox · Latón',
-    model: 'DATA-CUT 4×10 Pro',
+    model: 'DATA-CUT 5×10 Pro',
     sub: 'Precisión de posicionamiento ±0.03 mm · 100 m/min',
-    ctaLabel: 'Ver ficha Corte 4×10',
+    ctaLabel: 'Ver ficha Corte 5×10',
     fichaUrl: 'ficha-cortadora-4x10.html',
     demoUrl: 'demostracion.html?equipo=cortadora-4x10#demo-page-form'
   },
@@ -1524,10 +1524,10 @@ const HERO_SHOWCASE_SLIDES = [
 
 const HERO_SHOWCASE_SLIDES_EN = [
   {
-    kicker: 'DATA Laser · 3-in-1 Fiber Optic',
-    titleLines: ['Fiber Laser Welder', '3-in-1 RL Series'],
+    kicker: 'DATA Laser · 4-in-2 Fiber Optic',
+    titleLines: ['Fiber Laser Welder', '4-in-2 RL Series'],
     desc: 'Welds, cuts, and cleans with an integrated chiller, top touchscreen panel, and automatic wire feeder. Finishing without rework and local support in Mexico.',
-    power: '1500W – 3000W',
+    power: '1500W – 6000W',
     app: 'Chiller + Wire Feeder',
     model: 'RL-1500 / RL-2000 / RL-3000',
     sub: 'Laser source + chiller + automatic wire feeder',
@@ -1535,13 +1535,13 @@ const HERO_SHOWCASE_SLIDES_EN = [
   },
   {
     kicker: 'DATA Laser · CNC Laser Cutting',
-    titleLines: ['Flatbed Fiber', 'Laser Cutter 4×10'],
+    titleLines: ['Flatbed Fiber', 'Laser Cutter 5×10'],
     desc: '1500 × 3000 mm working bed with autofocus cutting head, and CypCut software for high-speed sheet and plate cutting.',
     power: '1.5 kW – 12 kW',
     app: 'Carbon · Stainless · Brass',
-    model: 'DATA-CUT 4×10 Pro',
+    model: 'DATA-CUT 5×10 Pro',
     sub: 'Positioning accuracy ±0.03 mm · 100 m/min',
-    ctaLabel: 'View 4×10 Cutter Specs'
+    ctaLabel: 'View 5×10 Cutter Specs'
   },
   {
     kicker: 'DATA Laser · Ultra Portable',
@@ -1943,21 +1943,21 @@ const PRODUCTS_DATA = [
     divisionLogo: 'assets/images/logo-data-laser.png',
     fichaUrl: 'ficha-soldadora-rl.html',
     categoryUrl: 'soldadura-laser.html',
-    name: 'Soldadora Láser 3 en 1 RL (Enfriada por Agua)',
+    name: 'Soldadora Láser 4 en 2 Serie RL (Enfriada por Agua)',
     subtitle: 'Suelda, Corta y Limpia con chiller integrado y alimentador automático de alambre',
-    tag: 'Fibra Óptica / 3 en 1',
-    powerTag: '1500W - 3000W',
+    tag: 'Fibra Óptica / 4 en 2',
+    powerTag: '1500W - 6000W',
     image: 'assets/images/soldadora-rl-studio.jpg',
     description: 'Sistema industrial con fuente láser de fibra, chiller integrado, panel táctil superior, antorcha con cordón umbilical y alimentador automático de alambre. Acabado sin reprocesos.',
     specsPreview: [
-      'Funciones 3 en 1: Soldadura, Limpieza superficial y Corte fino',
+      'Aplicaciones: Soldadura, Limpieza superficial y Corte fino',
       'Enfriamiento por Chiller industrial de agua de alta precisión',
       'Antorcha ergonómica con doble wobble y alimentador de alambre incluido',
       'Mínima deformación térmica y cero escoria posterior'
     ],
     fullSpecs: {
       modelos: 'RL-1500 / RL-2000 / RL-3000',
-      potencias: '1500 W / 2000 W / 3000 W',
+      potencias: '1500 W – 6000 W',
       longitudOnda: '1080 nm ± 10 nm',
       longitudFibra: '10 metros estándar (15m opcional)',
       velocidadSoldadura: '0 - 120 mm/s',
@@ -2014,20 +2014,20 @@ const PRODUCTS_DATA = [
     divisionLogo: 'assets/images/logo-data-laser.png',
     fichaUrl: 'ficha-cortadora-4x10.html',
     categoryUrl: 'corte-laser.html',
-    name: 'Cortadora Láser de Cama Plana 4x10',
+    name: 'Cortadora Láser de Cama Plana 5x10',
     subtitle: 'Velocidad, precisión y calidad de corte para lámina y placa industrial',
     tag: 'Corte CNC láser',
     powerTag: '1.5 kW - 12 kW',
     image: 'assets/images/cortadora-4x10-gal-1.jpg',
-    description: 'Mesa de trabajo para formato estándar de 4x10 pies (1500 x 3000 mm o superior). Estructura soldada de alta rigidez tratada térmicamente y servomotores de alta dinámica.',
+    description: 'Mesa de trabajo para formato estándar de 5x10 pies (1500 x 3000 mm o superior). Estructura soldada de alta rigidez tratada térmicamente y servomotores de alta dinámica.',
     specsPreview: [
-      'Área de trabajo efectiva: 1500 x 3000 mm (Formato 4x10)',
+      'Área de trabajo efectiva: 1500 x 3000 mm (Formato 5x10)',
       'Cabezal con autofocus capacitivo y anticolisión',
       'Software CNC CypCut industrial con optimización de nesting',
       'Velocidad de posicionamiento: hasta 100 m/min con aceleración 1.2G'
     ],
     fullSpecs: {
-      modelos: 'DATA-CUT 4x10 Pro',
+      modelos: 'DATA-CUT 5x10 Pro',
       potencias: '1500W, 3000W, 6000W, hasta 12000W',
       areaCorte: '1500 mm x 3000 mm (Opción a 2000 x 4000 mm)',
       precisionPosicionamiento: '± 0.03 mm',
@@ -2081,7 +2081,7 @@ const PRODUCTS_DATA = [
     divisionLogo: 'assets/images/logo-data-laser.png',
     fichaUrl: 'ficha-data-flame.html',
     categoryUrl: 'data-flame.html',
-    name: 'Sistema DATA FLAME: Pintura Electrostática y Hornos',
+    name: 'Sistema DATA FLAME: Pintura Electrostática, Hornos y Quemadores',
     subtitle: 'Acabados de alta resistencia y curado homogéneo a escala industrial',
     tag: 'Acabados Industriales',
     powerTag: 'Gas / Eléctrico',
@@ -2133,11 +2133,11 @@ const PRODUCTS_DATA = [
 
 const PRODUCTS_DATA_EN = {
   'soldadora-rl-3en1': {
-    name: '3-in-1 Laser Welder RL (Water-Cooled)',
+    name: '4-in-2 Laser Welder RL (Water-Cooled)',
     subtitle: 'Welds, cuts, and cleans with integrated chiller and automatic wire feeder',
-    tag: 'Fiber Optic / 3-in-1',
+    tag: 'Fiber Optic / 4-in-2',
     specsPreview: [
-      '3-in-1 Functions: Welding, Surface Cleaning & Fine Cutting',
+      'Applications: Welding, Surface Cleaning & Fine Cutting',
       'High-precision industrial recirculating water chiller cooling',
       'Ergonomic double-wobble torch and automatic wire feeder included'
     ]
@@ -2153,11 +2153,11 @@ const PRODUCTS_DATA_EN = {
     ]
   },
   'cortadora-4x10': {
-    name: '4x10 Flatbed Laser Cutter',
+    name: '5x10 Flatbed Laser Cutter',
     subtitle: 'Speed, precision, and cut quality for industrial sheet and plate',
     tag: 'CNC Laser Cutting',
     specsPreview: [
-      'Effective working area: 1500 x 3000 mm (4x10 format)',
+      'Effective working area: 1500 x 3000 mm (5x10 format)',
       'Capacitive autofocus cutting head with anti-collision sensor',
       'Industrial CypCut CNC software with nesting optimization'
     ]
@@ -2173,7 +2173,7 @@ const PRODUCTS_DATA_EN = {
     ]
   },
   'pintura-hornos': {
-    name: 'DATA FLAME System: Powder Coating & Ovens',
+    name: 'DATA FLAME System: Powder Coating, Ovens & Burners',
     subtitle: 'High-durability finishes and uniform curing at industrial scale',
     tag: 'Industrial Finishing',
     powerTag: 'Gas / Electric',
@@ -2331,9 +2331,9 @@ function initProductCatalog() {
   const HOME_CARD_META = {
     'soldadora-rl-3en1': {
       appLabel: 'Soldadura láser',
-      title: 'Soldadora Láser 3 en 1 RL',
+      title: 'Soldadora Láser 4 en 2 Serie RL',
       desc: 'Suelda, corta y limpia metales con alimentador automático de alambre.',
-      facts: [['Potencia', '1500W – 3000W'], ['Refrigeración', 'Chiller de agua']]
+      facts: [['Potencia', '1500W – 6000W'], ['Refrigeración', 'Chiller de agua']]
     },
     'soldadora-ra-aire': {
       appLabel: 'Soldadura láser',
@@ -2343,7 +2343,7 @@ function initProductCatalog() {
     },
     'cortadora-4x10': {
       appLabel: 'Corte CNC',
-      title: 'Cortadora Láser Cama Plana 4×10',
+      title: 'Cortadora Láser Cama Plana 5×10',
       desc: 'Lámina y placa metálica con cabezal autofocus y control CypCut.',
       facts: [['Potencia', '1.5 kW – 12 kW'], ['Área útil', '1500 × 3000 mm']]
     },
@@ -2355,7 +2355,7 @@ function initProductCatalog() {
     },
     'pintura-hornos': {
       appLabel: 'Acabados térmicos',
-      title: 'Sistema DATA FLAME',
+      title: 'Sistema DATA FLAME y Quemadores',
       desc: 'Cabinas ciclónicas de pintura en polvo y hornos de polimerización.',
       facts: [['Energía', 'Gas / Eléctrico'], ['Curado', '50°C – 250°C']]
     },
@@ -2370,9 +2370,9 @@ function initProductCatalog() {
   const HOME_CARD_META_EN = {
     'soldadora-rl-3en1': {
       appLabel: 'Laser welding',
-      title: '3-in-1 Laser Welder RL',
+      title: '4-in-2 Laser Welder RL',
       desc: 'Welds, cuts, and cleans metals with an automatic wire feeder.',
-      facts: [['Power', '1500W – 3000W'], ['Cooling', 'Water chiller']]
+      facts: [['Power', '1500W – 6000W'], ['Cooling', 'Water chiller']]
     },
     'soldadora-ra-aire': {
       appLabel: 'Laser welding',
@@ -2382,7 +2382,7 @@ function initProductCatalog() {
     },
     'cortadora-4x10': {
       appLabel: 'CNC cutting',
-      title: '4×10 Flatbed Laser Cutter',
+      title: '5×10 Flatbed Laser Cutter',
       desc: 'Sheet and plate cutting with autofocus head and CypCut control.',
       facts: [['Power', '1.5 kW – 12 kW'], ['Work area', '1500 × 3000 mm']]
     },
@@ -2394,7 +2394,7 @@ function initProductCatalog() {
     },
     'pintura-hornos': {
       appLabel: 'Thermal finishing',
-      title: 'DATA FLAME System',
+      title: 'DATA FLAME System & Burners',
       desc: 'Cyclone powder coating booths and industrial curing ovens.',
       facts: [['Energy', 'Gas / Electric'], ['Curing', '50°C – 250°C']]
     },
@@ -2958,11 +2958,11 @@ function initProductGallery() {
 }
 
 const FORM_PRODUCT_VALUES = {
- 'soldadora-rl-3en1': ['Soldadora Láser 3 en 1 RL', 'Soldadora Láser 3 en 1 RL (1500W - 3000W)'],
+ 'soldadora-rl-3en1': ['Soldadora Láser 4 en 2 Serie RL', 'Soldadora Láser 4 en 2 Serie RL (1500W - 6000W)'],
  'soldadora-ra-aire': ['Soldadora Láser RA Portátil', 'Soldadora Láser RA Portátil (800W - 1500W)'],
- 'cortadora-4x10': ['Cortadora Láser 4x10', 'Cortadora Láser Cama Plana 4x10 (1.5 kW - 12 kW)'],
+ 'cortadora-4x10': ['Cortadora Láser 5x10', 'Cortadora Láser Cama Plana 5x10 (1.5 kW - 12 kW)'],
  'compresor-tornillo': ['Compresor de Tornillo', 'Compresor de Tornillo Rotativo (10 - 50 HP)'],
- 'pintura-hornos': ['Línea DATA FLAME', 'Sistema DATA FLAME Pintura y Horno'],
+ 'pintura-hornos': ['Línea DATA FLAME', 'Sistema DATA FLAME Pintura, Horno y Quemadores'],
  'data-protect': ['', 'Consumibles y Póliza DATA PROTECT']
 };
 function getShowroomDate(now = new Date()) {
