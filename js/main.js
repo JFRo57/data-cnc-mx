@@ -3,6 +3,24 @@ function getCurrentLang() {
   return document.documentElement.getAttribute('data-lang') === 'en' ? 'en' : 'es';
 }
 
+const PAGE_TITLE_EN = {
+  'index.html': 'DATA CNC MX | Industrial CNC Laser Machinery Sales & Support in Mexico',
+  'equipos.html': 'CNC & Laser Machinery Catalog | DATA CNC MX',
+  'soldadura-laser.html': '3-in-1 & Portable Fiber Laser Welders | DATA CNC MX',
+  'corte-laser.html': '4x10 Flatbed Fiber Laser Cutters | DATA CNC MX',
+  'compresores.html': 'Rotary Screw Air Compressors with Integrated Dryer | DATA CNC MX',
+  'data-flame.html': 'DATA FLAME Line · Powder Coating & Curing Ovens | DATA CNC MX',
+  'respaldo-tecnico.html': 'Technical Support & DATA PROTECT Plan | DATA CNC MX',
+  'demostracion.html': 'Book Your Live Technical Demo | DATA CNC MX',
+  'nosotros.html': 'About Us · DATA CNC MX | DATA CNC MX',
+  'contacto.html': 'Contact & Quotes · DATA CNC MX | DATA CNC MX',
+  'ficha-soldadora-rl.html': 'Datasheet: 3-in-1 Laser Welder RL | DATA CNC MX',
+  'ficha-soldadora-ra.html': 'Datasheet: Portable Air-Cooled Laser Welder RA | DATA CNC MX',
+  'ficha-cortadora-4x10.html': 'Datasheet: 4x10 Flatbed Laser Cutter | DATA CNC MX',
+  'ficha-compresor-tornillo.html': 'Datasheet: Screw Air Compressor with Dryer | DATA CNC MX',
+  'ficha-data-flame.html': 'Datasheet: DATA FLAME Powder Coating & Ovens | DATA CNC MX'
+};
+
 const EN_HOME_I18N = {
   'skip.link': 'Skip to content',
   'nav.equipment': 'Equipment',
@@ -151,22 +169,530 @@ const EN_HOME_I18N = {
   'footer.b2': 'Equipment',
   'footer.b3': 'Technical Support',
   'footer.b4': 'Contact',
-  'wa.tooltip': 'Chat on WhatsApp'
+  'wa.tooltip': 'Chat on WhatsApp',
+
+  // Shared breadcrumbs, gallery, modals & subpages
+  'bc.home': 'Home',
+  'bc.equipment': 'Equipment',
+  'bc.welding': 'Laser Welding',
+  'bc.cutting': 'Laser Cutting',
+  'bc.compressors': 'Compressors',
+  'bc.flame': 'DATA Flame',
+  'bc.support': 'Technical Support',
+  'bc.demo': 'Live Demo',
+  'bc.about': 'About Us',
+  'bc.contact': 'Contact',
+  'bc.fichaRl': '3-in-1 Welder RL',
+  'bc.fichaRa': 'Portable Welder RA',
+  'bc.fichaCut': '4x10 Cutter',
+  'bc.fichaComp': 'Screw Compressor',
+  'bc.fichaFlame': 'Coating & Ovens',
+
+  'gal.zoomBtn': 'View full size',
+  'ficha.specsTitle': 'Official Technical Specifications',
+  'ficha.printBtn': 'Print Technical Datasheet (PDF)',
+  'ficha.quoteWaBtn': 'Quote via WhatsApp',
+  'ficha.demoBtn': 'Book Showroom Demo',
+  'ficha.demoBtnShort': 'Book a Demo',
+  'ficha.protectTitle': 'DATA PROTECT Plan',
+
+  // equipos.html
+  'eq.subtitle': '01 / Official Catalog',
+  'eq.title': 'Industrial Machinery & CNC Equipment in Mexico',
+  'eq.div1.badge': 'Fiber Optic',
+  'eq.div1.title': 'Laser Welders & Cutters',
+  'eq.div1.desc': '3-in-1 RL units (water-cooled), portable RA air-cooled welders, and 4x10 flatbed cutting tables.',
+  'eq.div2.badge': 'Pneumatic Systems',
+  'eq.div2.title': 'Screw Compressors',
+  'eq.div2.desc': 'Continuous 10 to 50 HP modules with integrated 16 bar refrigerated dryer for laser cutting.',
+  'eq.div3.badge': 'Industrial Finishing',
+  'eq.div3.title': 'Powder Coating',
+  'eq.div3.desc': 'Cyclone powder recovery booths and continuous curing ovens up to 250°C (gas or electric).',
+  'eq.viewDiv': 'View division →',
+  'eq.countLoading': 'Loading catalog...',
+  'eq.showroom.badge': 'Tailored Demonstration',
+  'eq.showroom.title': 'Want to see the machines cutting and welding your parts?',
+  'eq.showroom.desc': 'Visit our Showroom in Iztapalapa, CDMX or request an interactive live video session.',
+  'eq.showroom.cta1': 'Book a Demo',
+  'eq.showroom.cta2': 'WhatsApp Advisor',
+
+  // soldadura-laser.html
+  'weld.badge': 'FIBER LASER TECHNOLOGY',
+  'weld.title': 'Fiber Optic Laser Welders: Weld, Clean & Cut',
+  'weld.desc': 'Replace conventional TIG and MIG processes with high-speed laser welding: deep penetration, minimal heat-affected zone, and clean slag-free seams. Available with industrial water chiller cooling or forced-air cooling for high mobility.',
+  'weld.secSub': 'Available Models',
+  'weld.secTitle': 'Choose the cooling technology for your operation',
+  'weld.c1.tag': 'Fiber Optic / 3-in-1',
+  'weld.c1.title': '3-in-1 Laser Welder RL (Water-Cooled)',
+  'weld.c1.desc': 'Welds, removes rust, and cuts thin sheet metal in one machine for continuous heavy-duty industrial work.',
+  'weld.c1.s1': 'Industrial chiller with dual thermal control (torch and laser source)',
+  'weld.c1.s2': 'Double-wobble welding torch and automatic wire feeder included',
+  'weld.c1.s3': 'Penetration up to 8.0 mm in stainless and carbon steel (3000W)',
+  'weld.c2.tag': 'Ultra Portable',
+  'weld.c2.title': 'Laser Welder RA (Air-Cooled)',
+  'weld.c2.desc': 'Ultra-portable suitcase-style build with no water chiller or hoses, ideal for on-site installations and mobile workshops.',
+  'weld.c2.s1': '100% forced-air cooling: zero deionized water changes',
+  'weld.c2.s2': 'Up to 60% more compact and lighter; fits in a service van trunk',
+  'weld.c2.s3': 'Standard 220V plug-and-play operation ready in under 2 minutes',
+  'weld.fullSpecs': 'Full Technical Datasheet',
+  'weld.quote': 'Quote',
+  'weld.tbl.h1': 'Feature',
+  'weld.tbl.h2': 'RL Model (Water-Cooled)',
+  'weld.tbl.h3': 'RA Model (Air-Cooled)',
+  'weld.tbl.r1k': 'Available power ratings',
+  'weld.tbl.r1v2': '800W / 1200W / 1500W',
+  'weld.tbl.r2k': 'Cooling system',
+  'weld.tbl.r2v1': 'Continuous recirculating water chiller',
+  'weld.tbl.r2v2': 'High-efficiency forced-air dissipation',
+  'weld.tbl.r3k': 'Recommended duty cycle',
+  'weld.tbl.r3v1': '24/7 continuous industrial production',
+  'weld.tbl.r3v2': 'On-site jobs, field installations, and medium shops',
+  'weld.tbl.r4k': 'Wire feeder',
+  'weld.tbl.r4v1': 'Factory-included with wire spool',
+  'weld.tbl.r4v2': 'Optional filler wire support',
+  'weld.tbl.r5k': 'Integrated functions',
+  'weld.tbl.r5v1': 'Welding, deep cleaning, and fine cutting',
+  'weld.tbl.r5v2': 'Precision welding and spot cleaning',
+  'weld.tbl.r6k': 'Mobility',
+  'weld.tbl.r6v1': 'Cabinet with industrial plant casters',
+  'weld.tbl.r6v2': 'Portable tower or suitcase format for transport',
+
+  // corte-laser.html
+  'cut.badge': 'CNC LASER CUTTING',
+  'cut.title': '4x10 Flatbed Fiber Laser Cutters',
+  'cut.desc': 'Standard 4x10 ft (1500 x 3000 mm) working bed. High-dynamic servo motors, CypCut CNC control, and capacitive anti-collision cutting head.',
+  'cut.c.tag': 'CNC Laser Cutting',
+  'cut.c.title': 'DATA-CUT 4x10 Pro Flatbed Laser Cutter',
+  'cut.c.desc': 'Millimeter accuracy (±0.03 mm) and rapid positioning speeds up to 100 m/min for high-speed sheet and thick plate cutting.',
+  'cut.h.l1': 'Work Area',
+  'cut.h.l2': 'Acceleration',
+  'cut.h.l3': 'Cutting Head',
+  'cut.h.l4': 'CNC Control',
+  'cut.c.cta1': 'View Full Datasheet & Thicknesses',
+  'cut.c.cta2': 'Quote Cutter',
+  'cut.tbl.sub': 'Max Cutting Capacity by Power',
+  'cut.tbl.title': 'Industrial material thickness capacities',
+  'cut.tbl.mat': 'Material',
+  'cut.mat.carbon': 'Carbon Steel',
+  'cut.mat.inox': 'Stainless Steel',
+  'cut.mat.alu': 'Aluminum',
+  'cut.mat.brass': 'Brass & Copper',
+  'cut.up12': 'Up to 12 mm',
+  'cut.up20': 'Up to 20 mm',
+  'cut.up25': 'Up to 25 mm',
+  'cut.up40': 'Up to 40 mm',
+  'cut.up5': 'Up to 5 mm',
+  'cut.up10': 'Up to 10 mm',
+  'cut.up16': 'Up to 16 mm',
+  'cut.up30': 'Up to 30 mm',
+  'cut.up4': 'Up to 4 mm',
+  'cut.up8': 'Up to 8 mm',
+  'cut.up14': 'Up to 14 mm',
+  'cut.up2': 'Up to 2 mm',
+  'cut.up18': 'Up to 18 mm',
+
+  // compresores.html
+  'comp.badge': '24/7 PNEUMATIC SYSTEMS',
+  'comp.title': 'Rotary Screw Compressors with Air Dryer',
+  'comp.desc': 'Clean, moisture-free compressed air at a steady 16 bar pressure. Engineered specifically to supply laser cutters without damaging optical lenses or creating dross on cut edges.',
+  'comp.c.tag': '24/7 Continuous Duty',
+  'comp.c.title': 'DT-B Laser Series Rotary Screw Compressor',
+  'comp.c.desc': 'Integrated 4-in-1 package: Screw compressor unit + air receiver tank (300L/500L) + refrigerated dryer + 0.01-micron coalescing filters.',
+  'comp.h.l1': 'Max Pressure',
+  'comp.h.v1': 'Up to 16 Bar',
+  'comp.h.l2': 'Dew Point',
+  'comp.h.v2': '2°C to 7°C',
+  'comp.h.l3': 'Noise Level',
+  'comp.h.l4': 'Filtration',
+  'comp.h.v4': '0.01 Microns',
+  'comp.c.cta1': 'View Full Technical Datasheet',
+  'comp.c.cta2': 'Quote Compressor',
+
+  // data-flame.html
+  'flame.badge': 'THERMAL FINISHING',
+  'flame.title': 'DATA FLAME Line: Powder Coating & Ovens',
+  'flame.desc': 'Application booths with 98% cyclone powder recovery and high-efficiency curing ovens for metal parts, profiles, and industrial assemblies.',
+  'flame.c.tag': 'Industrial Finishing',
+  'flame.c.power': 'Gas / Electric',
+  'flame.c.title': 'DATA FLAME Integrated System: Coating Booth & Oven',
+  'flame.c.desc': '100 kV cascade electrostatic spray gun, cyclone filtration booth, and forced hot-air recirculation curing oven.',
+  'flame.h.l1': 'Gun Voltage',
+  'flame.h.l2': 'Oven Temperature',
+  'flame.h.v2': 'Up to 250°C',
+  'flame.h.l3': 'Recovery',
+  'flame.h.v3': '98% Powder',
+  'flame.h.l4': 'Insulation',
+  'flame.h.v4': '100mm Mineral Wool',
+  'flame.c.cta1': 'View Full Technical Datasheet',
+  'flame.c.cta2': 'Quote Line',
+
+  // respaldo-tecnico.html
+  'prot.badge': 'OFFICIAL SERVICE PLAN',
+  'prot.title': 'Your Equipment Has Local Backing: DATA PROTECT',
+  'prot.desc': 'It is our commitment to production uptime. When you buy a machine from DATA CNC MX, you do not just buy equipment: you gain an after-sales service infrastructure designed to keep your production line running non-stop.',
+  'prot.sub': 'Service Pillars',
+  'prot.secTitle': 'Technical infrastructure for the metalworking industry',
+  'prot.secDesc': 'We deliver comprehensive support directly at your plant with our own engineers, minimizing downtime and optimizing cutting and welding parameters.',
+  'prot.f1.title': 'Spare Parts in CDMX',
+  'prot.f1.desc': 'Permanent inventory of original consumables (nozzles, protective windows, torch consumables, seals, and ceramics) for immediate dispatch.',
+  'prot.f2.title': 'Response < 24 Hours',
+  'prot.f2.desc': 'Immediate remote diagnostics and scheduled on-site plant visits to guarantee peak machine performance.',
+  'prot.f3.title': 'Training Included',
+  'prot.f3.desc': 'On-site technical training for your operators covering laser safety, parameter calibration, and preventive maintenance.',
+  'prot.f4.title': 'Direct Factory Warranty',
+  'prot.f4.desc': '12-month policy covering fiber laser sources, chiller cooling units, and CNC controllers without foreign middlemen.',
+  'prot.cta1': 'Contact Support on WhatsApp',
+  'prot.cta2': 'Assistance Form',
+  'prot.cov.sub': 'Guaranteed Arrival Times',
+  'prot.cov.title': 'On-Site Technical Assistance Across Mexico',
+  'prot.cov.desc': 'Check arrival times to your shop by region. Our field engineers carry optical diagnostic tools and original spare parts.',
+  'prot.cov.tab.vm': 'CDMX & Metro Area (< 4h)',
+  'prot.cov.tab.bc': 'Bajío & Central (< 24h)',
+  'prot.cov.tab.no': 'North & West (< 48h)',
+  'prot.cov.slaBadge': 'DATA PROTECT Commitment',
+  'prot.cov.slaTime': '< 4 Hours',
+  'prot.cov.engLabel': 'Support Team:',
+  'prot.cov.engVal': '6 Active Engineers',
+  'prot.cov.cta': 'Request On-Site Assistance',
+  'prot.cov.note': 'Select a city on the map or list to view its service region.',
+
+  // demostracion.html
+  'demo.sub': 'Test Before You Decide',
+  'demo.title': 'Book a Live Technical Demonstration',
+  'demo.desc': 'Bring your own material samples (stainless steel, aluminum, brass, or carbon steel plate) to our Showroom in Iztapalapa, Mexico City, or request a live interactive video session. Free and with no obligation.',
+  'demo.jump': 'View showroom location',
+  'demo.modesSub': 'Available Formats',
+  'demo.modesTitle': 'See the results on your own parts',
+  'demo.m1.title': 'In-Person Showroom in CDMX',
+  'demo.m1.desc': 'Custom cutting and welding tests at C. José María de Joaristi 235, Iztapalapa, CDMX.',
+  'demo.m2.title': 'Live Virtual Demo',
+  'demo.m2.desc': 'Private HD session via Google Meet/Zoom with our engineers operating the machine in real time.',
+  'demo.formTitle': 'Request a demonstration',
+  'demo.formDesc': 'An advisor will confirm availability and schedule via WhatsApp. Submitting does not lock an appointment yet.',
+  'demo.nameLabel': 'Full Name *',
+  'demo.phoneLabel': 'Phone / WhatsApp *',
+  'demo.machineLabel': 'Equipment to test *',
+  'demo.machineOpt0': 'Select equipment...',
+  'demo.machineOpt1': '3-in-1 Laser Welder RL (Chiller)',
+  'demo.machineOpt2': 'Portable Laser Welder RA (Air)',
+  'demo.machineOpt3': '4x10 Flatbed Laser Cutter',
+  'demo.machineOpt4': '16 bar Screw Compressor',
+  'demo.machineOpt5': 'DATA FLAME Coating & Oven',
+  'demo.typeLabel': 'Format *',
+  'demo.typeOpt1': 'In-Person (CDMX Showroom)',
+  'demo.typeOpt2': 'Virtual (Live Video Call)',
+  'demo.dateLabel': 'Preferred Date *',
+  'demo.dateHelp': 'Tentative date in CDMX time, subject to confirmation.',
+  'demo.submit': 'Request Demo via WhatsApp',
+  'demo.locSub': 'In-person visit · CDMX',
+  'demo.locTitle': 'How to reach our showroom',
+  'demo.locConfirm': 'Please confirm your visit with an advisor before arriving.',
+  'demo.mapsBtn': 'Directions on Google Maps',
+
+  // nosotros.html
+  'about.servicesTitle': 'Our Services',
+  'about.productsDesc': 'Explore our laser welding and cutting equipment, screw compressors, and DATA FLAME finishing systems.',
+  'about.productsLink': 'View equipment catalog',
+  'about.servicesLink': 'View technical support and service',
+  'about.sub': 'Meet DATA CNC MX',
+  'about.title': 'Who We Are',
+  'about.badgeNum': '+10 Years',
+  'about.badgeLabel': 'Automation Experience',
+  'about.philSub': 'Our Reach',
+  'about.philTitle': 'We are not just distributors; we are application engineers',
+  'about.philDesc': 'We know buying precision machinery requires full confidence in after-sales service. That is why our field engineers are trained directly by fiber source, CNC chassis, and industrial controller manufacturers.',
+  'about.v1.title': 'Technical Commitment',
+  'about.v1.desc': 'On-site operator training, Spanish/English operating manuals, and support during your first production runs.',
+  'about.v2.title': 'Total Transparency',
+  'about.v2.desc': 'Real cutting and welding tests on your drawings and materials before closing any purchase.',
+  'about.v3.title': 'Nationwide Coverage',
+  'about.v3.desc': 'Support, insured freight, and scheduled engineering visits across CDMX, State of Mexico, Querétaro, Jalisco, Nuevo León, Puebla, and all of Mexico.',
+  'about.v4.title': 'Fast ROI',
+  'about.v4.desc': 'Machines engineered to pay for themselves rapidly thanks to laser speed and reduced downstream finishing labor.',
+  'about.galSub': 'Our Products',
+  'about.galTitle': 'Technology & shop-floor results',
+  'about.galDesc': 'Explore views of our equipment and weld seams. Book a visit to tour our showroom in CDMX.',
+
+  // contacto.html
+  'cont.sub': 'Direct Assistance',
+  'cont.title': 'Contact, Machinery & Service Quotes',
+  'cont.desc': 'Our laser technology specialists will help you determine the exact wattage, configuration, and model your manufacturing project requires.',
+  'cont.infoSub': 'Official Channels',
+  'cont.infoTitle': 'The next step starts with you.',
+  'cont.infoDesc': 'Reach us by phone, WhatsApp, or visit our Showroom in Mexico City.',
+  'cont.phoneTitle': 'Sales Phone',
+  'cont.phoneHours': 'Monday to Friday: 9:00 AM - 6:00 PM',
+  'cont.waTitle': 'Official WhatsApp',
+  'cont.waDesc': 'Immediate chat assistance',
+  'cont.emailTitle': 'Email',
+  'cont.emailDesc': 'Formal quotes and tenders',
+  'cont.locTitle': 'Location & Showroom',
+  'cont.formTitle': 'Request your quote',
+  'cont.formDesc': 'Fill in your details to prepare a formal quote request via WhatsApp.',
+  'cont.hintTop': 'We only need your name, phone, and equipment to get started.',
+  'cont.nameLabel': 'Full Name *',
+  'cont.phoneLabel': 'Phone / WhatsApp *',
+  'cont.equipLabel': 'Equipment of Interest *',
+  'cont.equipOpt0': 'Select equipment...',
+  'cont.equipOpt1': '3-in-1 Laser Welder RL (1500W - 3000W)',
+  'cont.equipOpt2': 'Portable Laser Welder RA (800W - 1500W)',
+  'cont.equipOpt3': '4x10 Flatbed Laser Cutter (1.5 kW - 12 kW)',
+  'cont.equipOpt4': 'Rotary Screw Compressor (10 - 50 HP)',
+  'cont.equipOpt5': 'DATA FLAME Coating & Oven System',
+  'cont.equipOpt6': 'Consumables & DATA PROTECT Plan',
+  'cont.detailsSummary': 'Add my project details (optional)',
+  'cont.companyLabel': 'Company or Shop',
+  'cont.emailLabel': 'Email Address',
+  'cont.stateLabel': 'State (optional)',
+  'cont.stateOpt0': 'Select your state...',
+  'cont.stateCdmx': 'Mexico City (CDMX)',
+  'cont.stateEdomex': 'State of Mexico',
+  'cont.stateOptOther': 'Other State / Country',
+  'cont.msgLabel': 'Project Message or Specifications',
+  'cont.hintBottom': 'WhatsApp will open with your details. Review the message and send it to connect with an advisor.',
+  'cont.submit': 'Prepare WhatsApp Request',
+
+  // ficha-soldadora-rl.html
+  'frl.badge': '3-IN-1 FIBER OPTIC TECHNOLOGY',
+  'frl.title': '3-in-1 Laser Welder RL (Water-Cooled)',
+  'frl.subtitle': 'Welds, cleans rust, and cuts thin sheet metal at high speed with zero heat distortion. Integrated industrial chiller with dual temperature control for continuous production shifts.',
+  'frl.galBadge': 'RL Unit + Wire Feeder',
+  'frl.t1': '3/4 View',
+  'frl.t2': 'Front',
+  'frl.t3': 'Right Side',
+  'frl.t4': 'Left Side',
+  'frl.t5': 'Animation',
+  'frl.specsSub': 'Verified performance data for models RL-1500, RL-2000, and RL-3000.',
+  'frl.c1Title': 'Optical & Laser Parameters',
+  'frl.c1.k1': 'Output power',
+  'frl.c1.k2': 'Wavelength',
+  'frl.c1.k3': 'Operating mode',
+  'frl.c1.v3': 'Continuous Wave (CW) / Adjustable Pulsed',
+  'frl.c1.k4': 'Fiber length',
+  'frl.c1.v4': '10 meters standard (15m option)',
+  'frl.c1.k5': 'Welding speed',
+  'frl.c2Title': 'Cooling & Utilities',
+  'frl.c2.k1': 'Cooling',
+  'frl.c2.v1': 'Dual-circuit recirculating water chiller',
+  'frl.c2.k2': 'Assist gases',
+  'frl.c2.v2': 'Argon, Nitrogen, or Dry Air',
+  'frl.c2.k3': 'Gas pressure',
+  'frl.c2.v3': '0.2 to 0.6 MPa',
+  'frl.c2.k4': 'Required voltage',
+  'frl.c2.v4': '220V ± 10% Split-Phase / 3-Phase 60Hz',
+  'frl.c2.k5': 'Scan width',
+  'frl.c2.v5': '0 - 5 mm (Adjustable double wobble)',
+  'frl.tblTitle': 'Maximum Welding Capacity by Material',
+  'frl.tblDesc': 'Clean, slag-free penetration on butt or lap joints.',
+  'frl.tblH2': 'Model RL-1500 (1.5 kW)',
+  'frl.tblH3': 'Model RL-2000 (2.0 kW)',
+  'frl.tblH4': 'Model RL-3000 (3.0 kW)',
+  'frl.mat4': 'Galvanized Sheet',
+  'frl.up3': 'Up to 3.0 mm',
+  'frl.up35': 'Up to 3.5 mm',
+  'frl.up4': 'Up to 4.0 mm',
+  'frl.up5': 'Up to 5.0 mm',
+  'frl.up6': 'Up to 6.0 mm',
+  'frl.up7': 'Up to 7.0 mm',
+  'frl.up8': 'Up to 8.0 mm',
+  'frl.sideTag': 'Immediate Availability',
+  'frl.sideTitle': 'RL 3-in-1 Series',
+  'frl.sideDesc': 'Pickup at our CDMX Showroom or insured shipping nationwide.',
+  'frl.hl1': 'Power',
+  'frl.hl2': 'Cooling',
+  'frl.hv2': 'Water (Chiller)',
+  'frl.hl3': 'Warranty',
+  'frl.hv3': '12 Months',
+  'frl.hl4': 'Wire Feeder',
+  'frl.hv4': 'Included',
+  'frl.protDesc': 'On-site operator training, spare parts stocked in CDMX, and technical response under 24 hours.',
+
+  // ficha-soldadora-ra.html
+  'fra.badge': 'ULTRA PORTABLE · AIR-COOLED',
+  'fra.title': 'Laser Welder RA (Air-Cooled)',
+  'fra.subtitle': 'Compact suitcase-style design free of water or chiller maintenance. Excellent arc stability, rapid on-site startup, and maximum maneuverability in tight workspaces.',
+  'fra.galBadge': 'RA Unit',
+  'fra.t2': 'Torch',
+  'fra.t3': 'Side',
+  'fra.t4': 'Power Input',
+  'fra.t5': 'Front',
+  'fra.specsSub': 'Models RA-800, RA-1200, and RA-1500 with forced-air cooling.',
+  'fra.c1Title': 'Optical Parameters',
+  'fra.c1.k1': 'Power options',
+  'fra.c1.k3': 'Cable length',
+  'fra.c1.v3': '5 to 8 meters armored fiber optic',
+  'fra.c1.k4': 'Typical speed',
+  'fra.c1.k5': 'Shielding gases',
+  'fra.c1.v5': 'Pure Argon or Nitrogen',
+  'fra.c2Title': 'Chassis & Power',
+  'fra.c2.k1': 'Cooling',
+  'fra.c2.v1': 'High-efficiency forced air (Waterless)',
+  'fra.c2.k2': 'Power supply',
+  'fra.c2.v2': '220V ± 10% Single / Split-Phase 60Hz',
+  'fra.c2.k3': 'Approx. weight',
+  'fra.c2.v3': '38 - 45 kg (Easy 2-person handling)',
+  'fra.c2.k4': 'Power draw',
+  'fra.c2.v4': 'Low draw (3.5 - 6 kW at full load)',
+  'fra.c2.k5': 'Maintenance',
+  'fra.c2.v5': 'Zero liquid draining or water filter changes',
+  'fra.tblTitle': 'Welding Capacity (Materials)',
+  'fra.tblH2': 'Model RA-800',
+  'fra.tblH3': 'Model RA-1200',
+  'fra.tblH4': 'Model RA-1500',
+  'fra.up15': 'Up to 1.5 mm',
+  'fra.up25': 'Up to 2.5 mm',
+  'fra.up32': 'Up to 3.2 mm',
+  'fra.up35': 'Up to 3.5 mm',
+  'fra.up45': 'Up to 4.5 mm',
+  'fra.sideTag': 'High Mobility',
+  'fra.sideTitle': 'Portable RA Series',
+  'fra.sideDesc': 'Ideal for on-site installations, ornamental ironwork, and industrial maintenance.',
+  'fra.hv2': 'Forced Air',
+  'fra.hl3': 'Weight',
+  'fra.hv3': '-60% vs Chiller',
+  'fra.hl4': 'Power Input',
+  'fra.hv4': '220V Split-Phase',
+  'fra.protDesc': 'Certified technical support, stocked consumables, and guaranteed parts availability.',
+
+  // ficha-cortadora-4x10.html
+  'fcut.badge': 'INDUSTRIAL CNC CUTTING · 4X10 FORMAT',
+  'fcut.title': 'DATA-CUT 4x10 Pro Flatbed Laser Cutter',
+  'fcut.subtitle': 'Effective working area of 1500 x 3000 mm. Aerospace aluminum gantry, high-inertia Yaskawa/Inovance servos, CypCut nesting software, and capacitive autofocus cutting head.',
+  'fcut.galBadge': 'Complete System',
+  'fcut.t2': '4×10 Bed',
+  'fcut.t3': 'Illustrative View',
+  'fcut.t4': 'Cutting Process',
+  'fcut.t5': 'Applications',
+  'fcut.specsSub': 'Configurable wattages from 1.5 kW to 12 kW for high-speed cutting.',
+  'fcut.c1Title': 'Kinematics & Accuracy',
+  'fcut.c1.k1': 'Working area',
+  'fcut.c1.v1': '1500 x 3000 mm (2000 x 4000 mm option)',
+  'fcut.c1.k2': 'Positioning accuracy',
+  'fcut.c1.k3': 'Repeatability',
+  'fcut.c1.k4': 'Max axis speed',
+  'fcut.c1.k5': 'Max acceleration',
+  'fcut.c2Title': 'Control & Components',
+  'fcut.c2.k1': 'Laser source',
+  'fcut.c2.v1': 'Raycus / Maxphotonics / IPG Fiber Optic',
+  'fcut.c2.k2': 'Optical head',
+  'fcut.c2.v2': 'Raytools / WSX with capacitive height sensor',
+  'fcut.c2.k3': 'CNC software',
+  'fcut.c2.v3': 'Industrial CypCut with lifetime license',
+  'fcut.c2.k4': 'Assist gases',
+  'fcut.c2.v4': 'Oxygen (carbon plate), Nitrogen (stainless), Dry Air',
+  'fcut.c2.k5': 'Lubrication',
+  'fcut.c2.v5': 'Programmable automatic centralized lubrication',
+  'fcut.tblTitle': 'Cutting Thickness Chart by Wattage',
+  'fcut.sideTag': 'CNC Laser Cutting',
+  'fcut.sideDesc': 'Installation, operator training, and commissioning included at your plant.',
+  'fcut.hl1': 'Usable Bed',
+  'fcut.hl3': 'Accuracy',
+  'fcut.hl4': 'Speed',
+  'fcut.protDesc': 'Guaranteed on-site support in Mexico, optical spares, and consumables stocked in CDMX.',
+
+  // ficha-compresor-tornillo.html
+  'fcomp.badge': '4-IN-1 SYSTEM · 16 BAR HIGH PRESSURE',
+  'fcomp.title': 'DT-B Series Rotary Screw Compressor',
+  'fcomp.subtitle': 'Built specifically for laser cutting and heavy pneumatic lines. Integrates screw compressor, refrigerated dryer, 0.01-micron coalescing filters, and air receiver tank.',
+  'fcomp.galBadge': '15 kW · 16 bar Compressor',
+  'fcomp.t1': '16 bar Unit',
+  'fcomp.t2': 'Control Panel',
+  'fcomp.t3': 'Air Tank',
+  'fcomp.t4': 'Motor',
+  'fcomp.t5': 'Sample Setup',
+  'fcomp.specsSub': 'Guaranteed performance for continuous cutting with high-purity air.',
+  'fcomp.c1Title': 'Pneumatic Capacity',
+  'fcomp.c1.k1': 'Power ratings',
+  'fcomp.c1.v1': '10 HP (7.5 kW) to 50 HP (37 kW)',
+  'fcomp.c1.k2': 'Nominal pressure',
+  'fcomp.c1.v2': '8 bar, 10 bar, and up to 16 bar',
+  'fcomp.c1.k3': 'Airflow rate',
+  'fcomp.c1.k4': 'Air purity',
+  'fcomp.c1.v4': 'ISO 8573-1 Class 1 (0.01 microns)',
+  'fcomp.c1.k5': 'Dew point',
+  'fcomp.c1.v5': '2°C to 7°C constant',
+  'fcomp.c2Title': 'Cabinet & Tank',
+  'fcomp.c2.k1': 'Tank capacity',
+  'fcomp.c2.v1': '300 L / 500 L with automatic drain',
+  'fcomp.c2.k2': 'Sound level',
+  'fcomp.c2.v2': '65 ± 2 dB(A) Soundproofed',
+  'fcomp.c2.k3': 'Drive system',
+  'fcomp.c2.v3': 'Direct coupling or heavy-duty cogged belt',
+  'fcomp.c2.k4': 'Voltage',
+  'fcomp.c2.v4': '220V / 440V 3-Phase 60 Hz',
+  'fcomp.c2.k5': 'Controller',
+  'fcomp.c2.v5': 'PLC microprocessor with soft start',
+  'fcomp.sideTag': 'Pneumatic Line',
+  'fcomp.sideTitle': 'DT-B Laser Series',
+  'fcomp.sideDesc': 'The definitive solution to cut nitrogen expenses in laser cutting.',
+  'fcomp.hl3': 'Air Dryer',
+  'fcomp.hv3': 'Integrated',
+  'fcomp.protDesc': 'Filter kits, synthetic compressor oil, and preventive maintenance nationwide.',
+
+  // ficha-data-flame.html
+  'fflame.badge': 'INDUSTRIAL FINISHING · 250°C CURING',
+  'fflame.title': 'DATA FLAME System: Powder Coating & Ovens',
+  'fflame.subtitle': 'Solvent-free finishes with maximum adhesion and uniform curing. 100 kV high-voltage cascade spray gun, 98% cyclone recovery booth, and forced-convection ovens.',
+  'fflame.galBadge': 'DATA Flame Unit',
+  'fflame.t1': 'Front View',
+  'fflame.t2': 'Side View',
+  'fflame.t3': 'Sample Line',
+  'fflame.specsSub': 'Turnkey modular systems for small, medium, and oversized parts.',
+  'fflame.c1Title': 'Spray Gun & Coating Booth',
+  'fflame.c1.k1': 'Cascade voltage',
+  'fflame.c1.v1': '0 - 100 kV adjustable',
+  'fflame.c1.k2': 'Powder types',
+  'fflame.c1.v2': 'Epoxy, Polyester, Hybrid, Polyurethane',
+  'fflame.c1.k3': 'Filtration system',
+  'fflame.c1.v3': '98% cyclone recovery + cartridge filters',
+  'fflame.c1.k4': 'Booth material',
+  'fflame.c1.v4': 'Galvanized steel / Sanitary stainless steel',
+  'fflame.c1.k5': 'Interior lighting',
+  'fflame.c1.v5': 'Integrated explosion-proof LED fixtures',
+  'fflame.c2Title': 'Curing Oven',
+  'fflame.c2.k1': 'Temperature range',
+  'fflame.c2.v1': '50°C to 250°C programmable',
+  'fflame.c2.k2': 'Thermal uniformity',
+  'fflame.c2.v2': '± 3°C via forced-air recirculation',
+  'fflame.c2.k3': 'Heat source',
+  'fflame.c2.v3': 'LP / Natural Gas burner or electric elements',
+  'fflame.c2.k4': 'Thermal insulation',
+  'fflame.c2.v4': '100 mm mineral wool (80 kg/m³ density)',
+  'fflame.c2.k5': 'Thermal control',
+  'fflame.c2.v5': 'Digital PID pyrometer with ramp profile',
+  'fflame.sideTag': 'Finishing Line',
+  'fflame.sideDesc': 'Booth and oven dimensions custom-built to fit your parts.',
+  'fflame.hl1': 'Voltage',
+  'fflame.hl2': 'Curing',
+  'fflame.hv3': '98% Cyclone',
+  'fflame.hl4': 'Energy',
+  'fflame.hv4': 'Gas / Electric',
+  'fflame.protDesc': 'Replacement gun parts (nozzles, cascades) and custom installation at your shop.'
 };
 
 const EN_HOME_HTML_I18N = {
   'footer.phone': '<strong>Phone:</strong> <a href="tel:+525527753215">+52 55 2775 3215</a>',
   'footer.email': '<strong>Email:</strong> <a href="mailto:ventas@datacncmx.com">ventas@datacncmx.com</a>',
-  'footer.address': '<strong>Address:</strong> C. José María de Joaristi 235, San Juan, Iztapalapa, C.P. 09830, CDMX'
+  'footer.address': '<strong>Address:</strong> C. José María de Joaristi 235, San Juan, Iztapalapa, C.P. 09830, CDMX',
+  'eq.desc': 'High-productivity solutions for metalworking manufacturing. Equipment backed by the <strong>DATA PROTECT</strong> policy: 12-month warranty, consumables inventory in CDMX, and specialized engineers.',
+  'about.desc': 'At <strong>DATA CNC MX</strong>, we specialize in the integration, distribution, commissioning, and maintenance of industrial CNC and laser machinery in Mexico. Our goal is to equip metalworking plants, fabrication shops, and production lines with technology that lowers costs and multiplies output.',
+  'demo.locAddr': '<strong>Address</strong><br>C. José María de Joaristi 235, San Juan, Iztapalapa, C.P. 09830, Mexico City.',
+  'demo.locHours': '<strong>Business Hours</strong><br>Monday to Friday: 9:00 AM to 6:00 PM.<br>Saturdays: 9:00 AM to 2:00 PM, by appointment.'
 };
 
 const EN_HOME_ATTR_I18N = {
   placeholder: {
     'qq.form.namePh': 'e.g. Carlos Perez',
-    'qq.form.statePh': 'e.g. CDMX, Queretaro, MTY'
+    'qq.form.statePh': 'e.g. CDMX, Queretaro, MTY',
+    'demo.namePh': 'e.g. Alejandro Morales',
+    'cont.namePh': 'e.g. Juan Perez',
+    'cont.companyPh': 'e.g. North Metalworking Co.',
+    'cont.emailPh': 'email@company.com',
+    'cont.msgPh': 'Tell us the gauges or materials you usually process...'
   },
   title: {
-    'nav.phoneTitle': 'Direct call'
+    'nav.phoneTitle': 'Direct call',
+    'demo.mapTitle': 'DATA CNC MX showroom location in Iztapalapa'
   },
   aria: {
     'nav.brandAria': 'DATA CNC MX - Go to homepage',
@@ -174,6 +700,18 @@ const EN_HOME_ATTR_I18N = {
     'nav.megaAria': 'Equipment catalog and divisions',
     'nav.themeAria': 'Switch between light and dark theme',
     'nav.menuToggleOpen': 'Open navigation menu',
+    'nav.bcAria': 'Breadcrumb',
+    'hero.regionAria': 'DATA CNC MX featured equipment',
+    'hero.slide0Aria': '1 of 5: RL Series Laser Welder with Wire Feeder',
+    'hero.slide1Aria': '2 of 5: 4x10 Flatbed Laser Cutter',
+    'hero.slide2Aria': '3 of 5: RA Series Laser Welder',
+    'hero.slide3Aria': '4 of 5: 15 kW 16 bar Screw Compressor',
+    'hero.slide4Aria': '5 of 5: Powder Coating and Curing Ovens',
+    'hero.dot0Aria': '3-in-1 Laser Welder RL Series',
+    'hero.dot1Aria': '4x10 Flatbed Laser Cutter',
+    'hero.dot2Aria': 'RA Series Laser Welder (Air-Cooled)',
+    'hero.dot3Aria': 'Screw Compressor 15 kW · 16 bar',
+    'hero.dot4Aria': 'DATA Flame Powder Coating & Ovens',
     'hero.specsAria': 'Equipment specifications',
     'hero.controlsAria': 'Carousel controls',
     'hero.prevAria': 'Previous equipment',
@@ -181,16 +719,80 @@ const EN_HOME_ATTR_I18N = {
     'hero.dockAria': 'Select featured equipment',
     'stats.aria': 'DATA CNC performance metrics',
     'catalog.filterAria': 'Filter by category',
+    'eq.filterAria': 'Filter catalog by category',
+    'eq.gridAria': 'Product catalog',
     'compare.aria': 'MIG/TIG vs. DATA Laser Welding comparison',
     'calc.aria': 'Interactive laser welding and cutting parameter calculator',
     'calc.sliderAria': 'Select gauge or thickness',
     'calc.ticksAria': 'Thickness presets',
     'cov.aria': 'Technical service and spare parts coverage in Mexico',
+    'cov.map.svgAria': 'Map of Mexico with selectable regional hubs: CDMX, Querétaro, Puebla, Guadalajara, and Monterrey',
+    'cov.city.cdmxAria': 'Select CDMX · HQ',
+    'cov.city.qroAria': 'Select Querétaro',
+    'cov.city.pueAria': 'Select Puebla',
+    'cov.city.gdlAria': 'Select Guadalajara',
+    'cov.city.mtyAria': 'Select Monterrey',
+    'cov.cityListAria': 'Reference cities and arrival times',
     'partners.aria': 'Integrated brands and components',
     'qq.aria': 'Quick quote request',
+    'gal.zoomAria': 'Zoom image',
+    'gal.thumbsAria': 'Gallery thumbnails',
+    'frl.th0Aria': 'DATA CNC RL Series Laser Welder 3/4 view with wire feeder',
+    'frl.th1Aria': 'Front view with FWS-01A wire feeder',
+    'frl.th2Aria': 'Right side view with torch and cables',
+    'frl.th3Aria': 'Left side view with ventilation panel',
+    'frl.th4Aria': 'Laser welding principle: illustrative animation',
+    'fra.th0Aria': 'Portable air-cooled DATA CNC RA Series welder 3/4 view',
+    'fra.th1Aria': 'Torch and integrated cable holder',
+    'fra.th2Aria': 'Side view with mounted laser gun',
+    'fra.th3Aria': 'Power input and side panel',
+    'fra.th4Aria': 'Front view with emergency stop and key switch',
+    'fcut.th0Aria': '3/4 view of the 4x10 flatbed laser cutter',
+    'fcut.th1Aria': 'Side view of the 4x10 cutting bed',
+    'fcut.th2Aria': 'Illustrative view of cutter and control station',
+    'fcut.th3Aria': 'Illustration of laser head cutting sheet metal',
+    'fcut.th4Aria': 'Industrial metal cutting applications',
+    'fcomp.th0Aria': 'DATA CNC 15 kW 16 bar rotary screw compressor',
+    'fcomp.th1Aria': 'Compressor control panel and pressure gauge',
+    'fcomp.th2Aria': 'Air receiver tank under the compressor unit',
+    'fcomp.th3Aria': 'Compressor motor and internal components',
+    'fcomp.th4Aria': 'Illustration of an industrial compressed air setup',
+    'fflame.th0Aria': 'Powder coating equipment front view',
+    'fflame.th1Aria': 'Powder coating equipment side view',
+    'fflame.th2Aria': 'Illustration of an industrial finishing line',
+    'ficha.sideAria': 'Quote and datasheet actions',
     'wa.aria': 'Contact DATA CNC MX on WhatsApp',
     'lightbox.aria': 'High-resolution image viewer',
     'lightbox.closeAria': 'Close zoomed view'
+  },
+  alt: {
+    'brand.logoAlt': 'Official DATA CNC logo',
+    'brand.laserAlt': 'DATA Laser logo',
+    'brand.cncAlt': 'DATA CNC logo',
+    'brand.flameAlt': 'DATA Flame logo',
+    'footer.logoAlt': 'Official DATA CNC MX logo',
+    'hero.slide0Alt': 'DATA CNC RL Series fiber laser welder with torch, touchscreen, and automatic wire feeder',
+    'hero.slide1Alt': 'DATA CNC 4x10 flatbed laser cutter',
+    'hero.slide2Alt': 'DATA CNC RA Series portable air-cooled laser welder',
+    'hero.slide3Alt': 'DATA CNC 15 kW 16 bar rotary screw compressor with refrigerated dryer and air receiver tank',
+    'hero.slide4Alt': 'DATA Flame powder coating equipment',
+    'weld.c1ImgAlt': '3-in-1 Laser Welder RL with Chiller and Wire Feeder',
+    'weld.c2ImgAlt': 'Air-Cooled Laser Welder RA',
+    'cut.imgAlt': '4x10 Flatbed Laser Cutter',
+    'comp.imgAlt': 'DATA CNC 15 kW 16 bar Screw Compressor with Air Dryer',
+    'flame.imgAlt': 'DATA Flame Powder Coating Booth & Oven',
+    'prot.badgeAlt': 'Official DATA PROTECT emblem',
+    'prot.kitAlt': 'DATA CNC original consumables and spare parts kit: copper nozzles, sealed lenses, ceramics, laser goggles, and alignment tools',
+    'about.mainAlt': 'DATA CNC RL Series fiber laser welder with automatic wire feeder',
+    'about.g1Alt': 'Welded joint sample on metal parts',
+    'about.g2Alt': 'RL unit with wire feeder',
+    'about.g3Alt': 'Operator working on a metal part',
+    'frl.mainAlt': 'DATA CNC RL Series laser welder with integrated chiller and wire feeder',
+    'fra.mainAlt': 'DATA CNC RA Series portable air-cooled welder',
+    'fcut.mainAlt': 'Full view of the 4x10 flatbed laser cutter',
+    'fcomp.mainAlt': 'DATA CNC 15 kW 16 bar rotary screw compressor with dryer and receiver tank',
+    'fflame.mainAlt': 'DATA Flame electrostatic powder coating equipment',
+    'lightbox.imgAlt': 'Zoomed image'
   }
 };
 
@@ -200,18 +802,19 @@ function initLanguageToggle() {
 
   const textCache = new Map();
   const htmlCache = new Map();
-  const attrCache = { placeholder: new Map(), title: new Map(), aria: new Map() };
+  const attrCache = { placeholder: new Map(), title: new Map(), aria: new Map(), alt: new Map() };
   const origDocTitle = document.title;
+  const currentPage = location.pathname.split('/').pop() || 'index.html';
   const waBtn = document.querySelector('.floating-whatsapp');
   const origWaHref = waBtn?.getAttribute('href') || '';
 
   document.querySelectorAll('[data-i18n]').forEach(el => {
     const key = el.getAttribute('data-i18n');
-    if (key && !textCache.has(key)) textCache.set(key, el.textContent);
+    if (key) textCache.set(el, el.textContent);
   });
   document.querySelectorAll('[data-i18n-html]').forEach(el => {
     const key = el.getAttribute('data-i18n-html');
-    if (key && !htmlCache.has(key)) htmlCache.set(key, el.innerHTML);
+    if (key) htmlCache.set(el, el.innerHTML);
   });
   document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
     const key = el.getAttribute('data-i18n-placeholder');
@@ -225,25 +828,30 @@ function initLanguageToggle() {
     const key = el.getAttribute('data-i18n-aria');
     if (key) attrCache.aria.set(el, el.getAttribute('aria-label') || '');
   });
+  document.querySelectorAll('[data-i18n-alt]').forEach(el => {
+    const key = el.getAttribute('data-i18n-alt');
+    if (key) attrCache.alt.set(el, el.getAttribute('alt') || '');
+  });
 
   function applyLanguage(lang, { persist = true, notify = true } = {}) {
     const isEn = lang === 'en';
     document.documentElement.setAttribute('data-lang', isEn ? 'en' : 'es');
     document.documentElement.lang = isEn ? 'en' : 'es-MX';
-    document.title = isEn
-      ? 'DATA CNC MX | Industrial CNC Laser Machinery Sales & Support in Mexico'
-      : origDocTitle;
+    const enTitle = PAGE_TITLE_EN[currentPage] || PAGE_TITLE_EN[`${currentPage}.html`] || PAGE_TITLE_EN['index.html'];
+    document.title = isEn ? enTitle : origDocTitle;
 
     document.querySelectorAll('[data-i18n]').forEach(el => {
       const key = el.getAttribute('data-i18n');
       if (!key) return;
-      el.textContent = isEn ? (EN_HOME_I18N[key] ?? textCache.get(key) ?? '') : (textCache.get(key) ?? '');
+      const orig = textCache.get(el) ?? '';
+      el.textContent = isEn ? (EN_HOME_I18N[key] ?? orig) : orig;
     });
 
     document.querySelectorAll('[data-i18n-html]').forEach(el => {
       const key = el.getAttribute('data-i18n-html');
       if (!key) return;
-      el.innerHTML = isEn ? (EN_HOME_HTML_I18N[key] ?? htmlCache.get(key) ?? '') : (htmlCache.get(key) ?? '');
+      const orig = htmlCache.get(el) ?? '';
+      el.innerHTML = isEn ? (EN_HOME_HTML_I18N[key] ?? orig) : orig;
     });
 
     attrCache.placeholder.forEach((orig, el) => {
@@ -257,6 +865,10 @@ function initLanguageToggle() {
     attrCache.aria.forEach((orig, el) => {
       const key = el.getAttribute('data-i18n-aria');
       el.setAttribute('aria-label', isEn ? (EN_HOME_ATTR_I18N.aria[key] ?? orig) : orig);
+    });
+    attrCache.alt.forEach((orig, el) => {
+      const key = el.getAttribute('data-i18n-alt');
+      el.setAttribute('alt', isEn ? (EN_HOME_ATTR_I18N.alt[key] ?? EN_HOME_ATTR_I18N.aria[key] ?? orig) : orig);
     });
 
     document.querySelectorAll('.stat-number[data-suffix-en]').forEach(el => {
@@ -742,6 +1354,19 @@ function initCoverageMap() {
     }
     const cdmxPointTitle = container.querySelector('.coverage-map-city[data-map-city="cdmx"] title');
     if (cdmxPointTitle) cdmxPointTitle.textContent = isEn ? 'CDMX · HQ' : 'CDMX · Sede';
+    const cityAriaNames = {
+      cdmx: isEn ? 'CDMX · HQ' : 'CDMX · Sede',
+      queretaro: 'Querétaro',
+      puebla: 'Puebla',
+      guadalajara: 'Guadalajara',
+      monterrey: 'Monterrey'
+    };
+    cityPoints.forEach(point => {
+      const labelName = cityAriaNames[point.dataset.mapCity];
+      if (labelName) {
+        point.setAttribute('aria-label', `${isEn ? 'Select' : 'Seleccionar'} ${labelName}`);
+      }
+    });
   }
 
   function updateRegion(key, cityKey) {
@@ -838,7 +1463,7 @@ const HERO_SHOWCASE_SLIDES = [
   {
     kicker: 'DATA Laser · Fibra Óptica 3 en 1',
     titleLines: ['Soldadora Láser', '3 en 1 Serie RL'],
-    desc: 'Suelda, corta y limpia con chiller integrado, panel táctil superior y alimentador automático de alambre. Acabado limpio casi sin post-procesamiento y respaldo local en México.',
+    desc: 'Suelda, corta y limpia con chiller integrado, panel táctil superior y alimentador automático de alambre. Acabado sin reprocesos y respaldo local en México.',
     power: '1500W – 3000W',
     app: 'Chiller + Alimentador',
     model: 'RL-1500 / RL-2000 / RL-3000',
@@ -848,9 +1473,9 @@ const HERO_SHOWCASE_SLIDES = [
     demoUrl: 'demostracion.html?equipo=soldadora-rl-3en1#demo-page-form'
   },
   {
-    kicker: 'DATA Laser · Corte CNC Industrial',
+    kicker: 'DATA Laser · Corte CNC láser',
     titleLines: ['Cortadora Láser', 'Cama Plana 4×10'],
-    desc: 'Mesa de trabajo de 1500 × 3000 mm con pórtico de aluminio de aviación, cabezal autofocus y software CypCut para corte de placa y lámina de alta velocidad.',
+    desc: 'Mesa de trabajo de 1500 × 3000 mm con cabezal autofocus y software CypCut para corte de placa y lámina de alta velocidad.',
     power: '1.5 kW – 12 kW',
     app: 'Carbón · Inox · Latón',
     model: 'DATA-CUT 4×10 Pro',
@@ -874,9 +1499,9 @@ const HERO_SHOWCASE_SLIDES = [
   {
     kicker: 'DATA CNC · Especial Corte Láser',
     titleLines: ['Compresor de Tornillo', '15 kW · 16 bar'],
-    desc: 'Sistema integrado de alta presión con compresor rotativo de 15 kW, secador refrigerativo con filtros de aceite/partículas y tanque acumulador para expulsar metal fundido.',
+    desc: 'Sistema integrado de compresor de tornillo con tanque/pulmón de almacenamiento y secador refrigerativo: tornillo + pulmón + secador.',
     power: '15 kW (20 HP) · 16 bar',
-    app: 'Secador + Tanque acumulador',
+    app: 'Tornillo + Pulmón + Secador',
     model: 'DT-15B · 15 kW / 16 bar',
     sub: 'Aire 100% limpio y seco para óptica de corte láser',
     ctaLabel: 'Ver ficha Compresor',
@@ -901,7 +1526,7 @@ const HERO_SHOWCASE_SLIDES_EN = [
   {
     kicker: 'DATA Laser · 3-in-1 Fiber Optic',
     titleLines: ['Fiber Laser Welder', '3-in-1 RL Series'],
-    desc: 'Welds, cuts, and cleans with an integrated chiller, top touchscreen panel, and automatic wire feeder. Clean weld seams with virtually zero post-processing and local support in Mexico.',
+    desc: 'Welds, cuts, and cleans with an integrated chiller, top touchscreen panel, and automatic wire feeder. Finishing without rework and local support in Mexico.',
     power: '1500W – 3000W',
     app: 'Chiller + Wire Feeder',
     model: 'RL-1500 / RL-2000 / RL-3000',
@@ -909,9 +1534,9 @@ const HERO_SHOWCASE_SLIDES_EN = [
     ctaLabel: 'View RL Series Specs'
   },
   {
-    kicker: 'DATA Laser · Industrial CNC Cutting',
+    kicker: 'DATA Laser · CNC Laser Cutting',
     titleLines: ['Flatbed Fiber', 'Laser Cutter 4×10'],
-    desc: '1500 × 3000 mm working bed with aerospace aluminum gantry, autofocus cutting head, and CypCut software for high-speed sheet and plate cutting.',
+    desc: '1500 × 3000 mm working bed with autofocus cutting head, and CypCut software for high-speed sheet and plate cutting.',
     power: '1.5 kW – 12 kW',
     app: 'Carbon · Stainless · Brass',
     model: 'DATA-CUT 4×10 Pro',
@@ -931,9 +1556,9 @@ const HERO_SHOWCASE_SLIDES_EN = [
   {
     kicker: 'DATA CNC · Special For Laser Cutting',
     titleLines: ['Screw Compressor', '15 kW · 16 bar'],
-    desc: 'Integrated high-pressure air system with a 15 kW rotary screw compressor, refrigerated air dryer with oil/particulate filtration, and accumulator tank for laser cutting.',
+    desc: 'Integrated rotary screw compressor system with an air receiver tank and refrigerated dryer: screw compressor + receiver tank + dryer.',
     power: '15 kW (20 HP) · 16 bar',
-    app: 'Dryer + Accumulator Tank',
+    app: 'Screw + Receiver + Dryer',
     model: 'DT-15B · 15 kW / 16 bar',
     sub: '100% clean, dry air for laser cutting optics',
     ctaLabel: 'View Compressor Specs'
@@ -1219,7 +1844,6 @@ function initAnimatedCounters() {
         statNumbers.forEach(function(el) {
           const target = parseInt(el.getAttribute('data-target'), 10);
           const prefix = el.getAttribute('data-prefix') || '';
-          const suffix = el.getAttribute('data-suffix') || '';
           const duration = 1600;
           const startTime = performance.now();
 
@@ -1229,11 +1853,12 @@ function initAnimatedCounters() {
             // Curva easeOutQuad
             const easeProgress = progress * (2 - progress);
             const currentVal = Math.floor(easeProgress * target);
-            el.textContent = prefix + currentVal + suffix;
+            const currentSuffix = el.getAttribute('data-suffix') || '';
+            el.textContent = prefix + currentVal + currentSuffix;
             if (progress < 1) {
               requestAnimationFrame(updateCounter);
             } else {
-              el.textContent = prefix + target + suffix;
+              el.textContent = prefix + target + currentSuffix;
             }
           }
           requestAnimationFrame(updateCounter);
@@ -1323,7 +1948,7 @@ const PRODUCTS_DATA = [
     tag: 'Fibra Óptica / 3 en 1',
     powerTag: '1500W - 3000W',
     image: 'assets/images/soldadora-rl-studio.jpg',
-    description: 'Sistema industrial con fuente láser de fibra, chiller integrado, panel táctil superior, antorcha con cordón umbilical y alimentador automático de alambre. Acabado limpio casi sin post-procesamiento.',
+    description: 'Sistema industrial con fuente láser de fibra, chiller integrado, panel táctil superior, antorcha con cordón umbilical y alimentador automático de alambre. Acabado sin reprocesos.',
     specsPreview: [
       'Funciones 3 en 1: Soldadura, Limpieza superficial y Corte fino',
       'Enfriamiento por Chiller industrial de agua de alta precisión',
@@ -1391,10 +2016,10 @@ const PRODUCTS_DATA = [
     categoryUrl: 'corte-laser.html',
     name: 'Cortadora Láser de Cama Plana 4x10',
     subtitle: 'Velocidad, precisión y calidad de corte para lámina y placa industrial',
-    tag: 'Corte CNC Industrial',
+    tag: 'Corte CNC láser',
     powerTag: '1.5 kW - 12 kW',
     image: 'assets/images/cortadora-4x10-gal-1.jpg',
-    description: 'Mesa de trabajo para formato estándar de 4x10 pies (1500 x 3000 mm o superior). Estructura soldada de alta rigidez tratada térmicamente con pórtico de aluminio de aviación y servomotores de alta dinámica.',
+    description: 'Mesa de trabajo para formato estándar de 4x10 pies (1500 x 3000 mm o superior). Estructura soldada de alta rigidez tratada térmicamente y servomotores de alta dinámica.',
     specsPreview: [
       'Área de trabajo efectiva: 1500 x 3000 mm (Formato 4x10)',
       'Cabezal con autofocus capacitivo y anticolisión',
@@ -1484,7 +2109,7 @@ const PRODUCTS_DATA = [
     divisionLogo: 'assets/images/logo-data-cnc.png',
     fichaUrl: 'respaldo-tecnico.html',
     categoryUrl: 'index.html#data-protect',
-    name: 'DATA PROTECT: Soporte, Garantía y Consumibles',
+    name: 'Soporte técnico y servicio técnico',
     subtitle: 'Póliza integral, refacciones originales y kit de consumibles en stock CDMX',
     tag: 'Servicio y Consumibles',
     powerTag: 'Cobertura Nacional',
@@ -1505,6 +2130,71 @@ const PRODUCTS_DATA = [
     }
   }
 ];
+
+const PRODUCTS_DATA_EN = {
+  'soldadora-rl-3en1': {
+    name: '3-in-1 Laser Welder RL (Water-Cooled)',
+    subtitle: 'Welds, cuts, and cleans with integrated chiller and automatic wire feeder',
+    tag: 'Fiber Optic / 3-in-1',
+    specsPreview: [
+      '3-in-1 Functions: Welding, Surface Cleaning & Fine Cutting',
+      'High-precision industrial recirculating water chiller cooling',
+      'Ergonomic double-wobble torch and automatic wire feeder included'
+    ]
+  },
+  'soldadora-ra-aire': {
+    name: 'Laser Welder RA (Air-Cooled)',
+    subtitle: 'Ultra-portable, chiller-free, and zero water-fluid maintenance',
+    tag: 'Ultra Portable',
+    specsPreview: [
+      '100% forced-air cooling with zero external water hoses',
+      'Up to 60% more compact and lighter than chiller-based units',
+      'Ready to operate in seconds, ideal for on-site maintenance'
+    ]
+  },
+  'cortadora-4x10': {
+    name: '4x10 Flatbed Laser Cutter',
+    subtitle: 'Speed, precision, and cut quality for industrial sheet and plate',
+    tag: 'CNC Laser Cutting',
+    specsPreview: [
+      'Effective working area: 1500 x 3000 mm (4x10 format)',
+      'Capacitive autofocus cutting head with anti-collision sensor',
+      'Industrial CypCut CNC software with nesting optimization'
+    ]
+  },
+  'compresor-tornillo': {
+    name: '15 kW / 16 bar Rotary Screw Compressor',
+    subtitle: 'Clean, dry high-pressure air engineered for 24/7 laser cutting',
+    tag: 'Special For Laser Cutting',
+    specsPreview: [
+      '4-in-1 Module: Compressor + Receiver Tank + Dryer + Coalescing Filters',
+      'High-efficiency electric motor mounted on vibration isolators',
+      'Steady 8 to 16 bar pressure for nitrogen/air laser cutting'
+    ]
+  },
+  'pintura-hornos': {
+    name: 'DATA FLAME System: Powder Coating & Ovens',
+    subtitle: 'High-durability finishes and uniform curing at industrial scale',
+    tag: 'Industrial Finishing',
+    powerTag: 'Gas / Electric',
+    specsPreview: [
+      'Electrostatic spray gun with 100 kV high-voltage cascade control',
+      'Coating booth with 98% cyclone recovery or cartridge filters',
+      'Curing oven with forced hot-air recirculation (± 3°C uniformity)'
+    ]
+  },
+  'data-protect': {
+    name: 'Technical Support & Service',
+    subtitle: 'Comprehensive plan, original spares, and consumables kit stocked in CDMX',
+    tag: 'Service & Consumables',
+    powerTag: 'Nationwide Coverage',
+    specsPreview: [
+      '12-month full factory warranty on core laser & CNC components',
+      'Technical response time under 24 hours across Mexico',
+      'Local CDMX inventory: nozzles, protective lenses, ceramics & torches'
+    ]
+  }
+};
 
 /* ==========================================================================
    Inicialización de Navegación y Header
@@ -1671,7 +2361,7 @@ function initProductCatalog() {
     },
     'data-protect': {
       appLabel: 'Servicio postventa',
-      title: 'Póliza DATA PROTECT',
+      title: 'Soporte técnico y servicio técnico',
       desc: 'Refacciones originales y kit de consumibles en almacén CDMX.',
       facts: [['Garantía', '12 meses'], ['Despacho', 'Inmediato CDMX']]
     }
@@ -1710,7 +2400,7 @@ function initProductCatalog() {
     },
     'data-protect': {
       appLabel: 'After-sales service',
-      title: 'DATA PROTECT Plan',
+      title: 'Technical Support & Service',
       desc: 'Original spare parts and consumables kit stocked in CDMX.',
       facts: [['Warranty', '12 months'], ['Dispatch', 'Same-day CDMX']]
     }
@@ -1739,7 +2429,9 @@ function initProductCatalog() {
           : '';
       } else {
         count.hidden = false;
-        count.textContent = `${filtered.length} ${filtered.length === 1 ? 'solución disponible' : 'soluciones disponibles'} · Consulta los detalles de cada equipo`;
+        count.textContent = isEn
+          ? `${filtered.length} ${filtered.length === 1 ? 'available solution' : 'available solutions'} · View equipment details`
+          : `${filtered.length} ${filtered.length === 1 ? 'solución disponible' : 'soluciones disponibles'} · Consulta los detalles de cada equipo`;
       }
     }
 
@@ -1806,7 +2498,14 @@ function initProductCatalog() {
         }
       }
 
-      const specsListHtml = product.specsPreview.slice(0, 3)
+      const enProduct = isEn ? (PRODUCTS_DATA_EN[product.id] || {}) : {};
+      const pName = enProduct.name || product.name;
+      const pSubtitle = enProduct.subtitle || product.subtitle;
+      const pTag = enProduct.tag || product.tag;
+      const pPowerTag = enProduct.powerTag || product.powerTag;
+      const pSpecs = enProduct.specsPreview || product.specsPreview;
+
+      const specsListHtml = pSpecs.slice(0, 3)
         .map(spec => `
           <li class="product-spec-item">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
@@ -1815,35 +2514,44 @@ function initProductCatalog() {
         `).join('');
 
       const divisionBadgeHtml = product.divisionLogo ? `
-        <div class="card-division-badge" title="División ${product.divisionName}">
+        <div class="card-division-badge" title="${isEn ? `${product.divisionName} Division` : `División ${product.divisionName}`}">
           <img src="${product.divisionLogo}" alt="${product.divisionName}">
           <span>${product.divisionName}</span>
         </div>
       ` : '';
 
+      const thumbAria = isEn ? `View datasheet for ${pName}` : `Ver ficha de ${pName}`;
+      const fichaAria = isEn ? `View technical datasheet: ${pName}` : `Ver ficha técnica: ${pName}`;
+      const quoteAria = isEn ? `Quote: ${pName} on WhatsApp` : `Cotizar: ${pName} en WhatsApp`;
+      const fichaBtnText = isEn ? 'Technical Sheet' : 'Ficha técnica';
+      const quoteBtnText = isEn ? 'Quote' : 'Cotizar';
+      const waMsg = isEn
+        ? `Hello DATA CNC MX, I would like a quote for: ${pName}`
+        : `Hola DATA CNC MX, me interesa cotizar el equipo: ${pName}`;
+
       card.innerHTML = `
         <div class="product-thumb-wrapper">
-          <span class="product-tag">${product.tag}</span>
+          <span class="product-tag">${pTag}</span>
           ${divisionBadgeHtml}
-          <span class="product-power-tag">${product.powerTag}</span>
-          <a href="${product.fichaUrl || '#'}" class="product-thumb-link" aria-label="Ver ficha de ${product.name}">
-            <img class="product-thumb" src="${product.image}" alt="${product.name}" loading="lazy" />
+          <span class="product-power-tag">${pPowerTag}</span>
+          <a href="${product.fichaUrl || '#'}" class="product-thumb-link" aria-label="${thumbAria}">
+            <img class="product-thumb" src="${product.image}" alt="${pName}" loading="lazy" />
           </a>
         </div>
         <div class="product-content">
-          <h3 class="product-title"><a href="${product.fichaUrl || '#'}" style="color: inherit;">${product.name}</a></h3>
-          <p class="product-desc">${product.subtitle}</p>
+          <h3 class="product-title"><a href="${product.fichaUrl || '#'}" style="color: inherit;">${pName}</a></h3>
+          <p class="product-desc">${pSubtitle}</p>
           <ul class="product-specs-list">
             ${specsListHtml}
           </ul>
           <div class="product-actions">
-            <a href="${product.fichaUrl || '#'}" class="btn btn-secondary btn-ver-ficha" aria-label="Ver ficha técnica: ${product.name}">
+            <a href="${product.fichaUrl || '#'}" class="btn btn-secondary btn-ver-ficha" aria-label="${fichaAria}">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
-              Ficha técnica
+              ${fichaBtnText}
             </a>
-            <a href="https://wa.me/5215527753215?text=Hola%20DATA%20CNC%20MX,%20me%20interesa%20cotizar%20el%20equipo:%20${encodeURIComponent(product.name)}" target="_blank" rel="noopener" class="btn btn-primary" aria-label="Cotizar: ${product.name} en WhatsApp">
+            <a href="https://wa.me/5215527753215?text=${encodeURIComponent(waMsg)}" target="_blank" rel="noopener" class="btn btn-primary" aria-label="${quoteAria}">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
-              Cotizar
+              ${quoteBtnText}
             </a>
           </div>
         </div>
@@ -1941,31 +2649,36 @@ function initDemoScheduler() {
     }
     demoPageForm.addEventListener('submit', (e) => {
       e.preventDefault();
+      const isEn = getCurrentLang() === 'en';
       const name = document.getElementById('demo-name')?.value.trim();
       const phone = document.getElementById('demo-phone')?.value.trim();
-      const machine = document.getElementById('demo-machine')?.value;
-      const type = document.getElementById('demo-type')?.value;
+      const machineEl = document.getElementById('demo-machine');
+      const typeEl = document.getElementById('demo-type');
+      const machine = isEn ? (machineEl?.selectedOptions?.[0]?.textContent.trim() || machineEl?.value) : machineEl?.value;
+      const type = isEn ? (typeEl?.selectedOptions?.[0]?.textContent.trim() || typeEl?.value) : typeEl?.value;
       const date = document.getElementById('demo-date')?.value;
 
-      const msg = `Hola DATA CNC MX, deseo agendar una demostración técnica:
-
-` +
-        `• Nombre: ${name}
-` +
-        `• Teléfono: ${phone}
-` +
-        `• Equipo: ${machine}
-` +
-        `• Modalidad: ${type}
-` +
-        `• Fecha tentativa: ${date}
-
-` +
-        `Solicito confirmación de horario y disponibilidad.`;
+      const msg = isEn
+        ? `Hello DATA CNC MX, I would like to schedule a technical demonstration:\n\n` +
+          `• Name: ${name}\n` +
+          `• Phone: ${phone}\n` +
+          `• Equipment: ${machine}\n` +
+          `• Format: ${type}\n` +
+          `• Preferred date: ${date}\n\n` +
+          `Please confirm availability and time slot.`
+        : `Hola DATA CNC MX, deseo agendar una demostración técnica:\n\n` +
+          `• Nombre: ${name}\n` +
+          `• Teléfono: ${phone}\n` +
+          `• Equipo: ${machine}\n` +
+          `• Modalidad: ${type}\n` +
+          `• Fecha tentativa: ${date}\n\n` +
+          `Solicito confirmación de horario y disponibilidad.`;
 
       const waUrl = `https://wa.me/5215527753215?text=${encodeURIComponent(msg)}`;
       window.open(waUrl, '_blank', 'noopener,noreferrer');
-      showToast('WhatsApp está listo con tu solicitud. Envíala para coordinar el horario.');
+      showToast(isEn
+        ? 'WhatsApp is ready with your request. Send it to coordinate the schedule.'
+        : 'WhatsApp está listo con tu solicitud. Envíala para coordinar el horario.');
     });
   }
 
@@ -1996,15 +2709,20 @@ function initDemoScheduler() {
   if (form) {
     form.addEventListener('submit', event => {
       event.preventDefault();
+      const isEn = getCurrentLang() === 'en';
       const nombre = form.elements.demo_name.value.trim();
       const telefono = form.elements.demo_phone.value.trim();
       const maquina = form.elements.demo_machine.value;
       const modalidad = form.elements.demo_type.value;
-      const fecha = form.elements.demo_date.value || 'Por definir';
-      const text = `Hola DATA CNC MX, deseo solicitar una demostración:\n- Nombre: ${nombre}\n- Teléfono: ${telefono}\n- Equipo: ${maquina}\n- Modalidad: ${modalidad}\n- Fecha tentativa: ${fecha}`;
+      const fecha = form.elements.demo_date.value || (isEn ? 'TBD' : 'Por definir');
+      const text = isEn
+        ? `Hello DATA CNC MX, I would like to request a demonstration:\n- Name: ${nombre}\n- Phone: ${telefono}\n- Equipment: ${maquina}\n- Format: ${modalidad}\n- Preferred date: ${fecha}`
+        : `Hola DATA CNC MX, deseo solicitar una demostración:\n- Nombre: ${nombre}\n- Teléfono: ${telefono}\n- Equipo: ${maquina}\n- Modalidad: ${modalidad}\n- Fecha tentativa: ${fecha}`;
 
       window.open(`https://wa.me/5215527753215?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
-      showToast('WhatsApp está listo con tu solicitud. Envíala desde la conversación para confirmar el horario.');
+      showToast(isEn
+        ? 'WhatsApp is ready with your request. Send it from the chat to confirm the schedule.'
+        : 'WhatsApp está listo con tu solicitud. Envíala desde la conversación para confirmar el horario.');
     });
   }
 }
@@ -2017,17 +2735,28 @@ function initContactForm() {
   if (form) {
     form.addEventListener('submit', event => {
       event.preventDefault();
+      const isEn = getCurrentLang() === 'en';
       const nombre = form.elements.name ? form.elements.name.value.trim() : '';
       const empresa = form.elements.company ? form.elements.company.value.trim() : '';
       const email = form.elements.email ? form.elements.email.value.trim() : '';
       const phone = form.elements.phone ? form.elements.phone.value.trim() : '';
-      const estado = form.elements.state ? (form.elements.state.value || 'Por definir') : 'Por definir';
-      const maquina = form.elements.product_interest ? form.elements.product_interest.value : (form.elements.machine ? form.elements.machine.value : 'General');
-      const mensaje = form.elements.message ? form.elements.message.value.trim() : 'Sin detalles adicionales';
-      const text = `Hola DATA CNC MX, solicito una cotización desde la página web:\n- Nombre: ${nombre}${empresa ? '\n- Empresa: ' + empresa : ''}\n- Teléfono: ${phone}\n- Correo: ${email || 'No proporcionado'}\n- Estado: ${estado}\n- Equipo de interés: ${maquina}\n- Proyecto: ${mensaje}`;
+      const stateEl = form.elements.state;
+      const machineEl = form.elements.product_interest || form.elements.machine;
+      const estado = stateEl
+        ? (stateEl.value ? (isEn ? (stateEl.selectedOptions?.[0]?.textContent.trim() || stateEl.value) : stateEl.value) : (isEn ? 'TBD' : 'Por definir'))
+        : (isEn ? 'TBD' : 'Por definir');
+      const maquina = machineEl
+        ? (isEn ? (machineEl.selectedOptions?.[0]?.textContent.trim() || machineEl.value || 'General') : (machineEl.value || 'General'))
+        : 'General';
+      const mensaje = form.elements.message ? (form.elements.message.value.trim() || (isEn ? 'No additional details' : 'Sin detalles adicionales')) : (isEn ? 'No additional details' : 'Sin detalles adicionales');
+      const text = isEn
+        ? `Hello DATA CNC MX, I am requesting a quote from the website:\n- Name: ${nombre}${empresa ? '\n- Company: ' + empresa : ''}\n- Phone: ${phone}\n- Email: ${email || 'Not provided'}\n- State: ${estado}\n- Equipment of interest: ${maquina}\n- Project: ${mensaje}`
+        : `Hola DATA CNC MX, solicito una cotización desde la página web:\n- Nombre: ${nombre}${empresa ? '\n- Empresa: ' + empresa : ''}\n- Teléfono: ${phone}\n- Correo: ${email || 'No proporcionado'}\n- Estado: ${estado}\n- Equipo de interés: ${maquina}\n- Proyecto: ${mensaje}`;
 
       window.open(`https://wa.me/5215527753215?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
-      showToast('WhatsApp está listo con tu solicitud. Envíala desde la conversación para contactar a ventas.');
+      showToast(isEn
+        ? 'WhatsApp is ready with your request. Send it from the chat to connect with sales.'
+        : 'WhatsApp está listo con tu solicitud. Envíala desde la conversación para contactar a ventas.');
     });
   }
 
@@ -2117,7 +2846,24 @@ function initProductGallery() {
   const lightboxImg = document.getElementById('lightbox-img');
   const lightboxClose = document.getElementById('lightbox-close-btn');
 
+  let activeBtn = gallery.querySelector('.gallery-thumb-btn.active') || thumbs[0];
+  let userSwitchedMedia = false;
+
+  function updateGalleryBadge(btn) {
+    if (!badge || !btn) return;
+    const isEn = getCurrentLang() === 'en';
+    const type = btn.getAttribute('data-type');
+    const label = btn.querySelector('.thumb-label')?.textContent || '';
+    if (type === 'video') {
+      badge.textContent = label || (isEn ? 'Illustrative animation' : 'Animación ilustrativa');
+    } else {
+      badge.textContent = label ? (isEn ? `View: ${label}` : `Vista: ${label}`) : (isEn ? 'Equipment photo' : 'Fotografía de equipo');
+    }
+  }
+
   function switchMedia(btn) {
+    activeBtn = btn;
+    userSwitchedMedia = true;
     thumbs.forEach(t => { t.classList.remove('active'); t.setAttribute('aria-pressed', 'false'); });
     btn.classList.add('active');
     btn.setAttribute('aria-pressed', 'true');
@@ -2127,7 +2873,6 @@ function initProductGallery() {
     if (type === 'video' && mainVideo && src.endsWith('.webm') && !mainVideo.canPlayType('video/webm')) {
       src = 'assets/images/laser_welding_h264.mp4';
     }
-    const label = btn.querySelector('.thumb-label')?.textContent || '';
 
     if (type === 'video') {
       if (mainImg) mainImg.style.display = 'none';
@@ -2140,7 +2885,7 @@ function initProductGallery() {
         mainVideo.load();
         mainVideo.play().catch(() => {});
       }
-      if (badge) badge.textContent = label || 'Animación ilustrativa';
+      updateGalleryBadge(btn);
       if (zoomBtn) zoomBtn.style.display = 'none';
     } else {
       if (mainVideo) {
@@ -2154,10 +2899,16 @@ function initProductGallery() {
         const thumbImg = btn.querySelector('img');
         if (thumbImg) mainImg.alt = thumbImg.alt;
       }
-      if (badge) badge.textContent = label ? `Vista: ${label}` : 'Fotografía de equipo';
+      updateGalleryBadge(btn);
       if (zoomBtn) zoomBtn.style.display = 'inline-flex';
     }
   }
+
+  document.addEventListener('datacnc:langchange', () => {
+    if (userSwitchedMedia && activeBtn) {
+      updateGalleryBadge(activeBtn);
+    }
+  });
 
   thumbs.forEach(btn => {
     btn.addEventListener('click', () => switchMedia(btn));
@@ -2166,8 +2917,9 @@ function initProductGallery() {
   // Lightbox Zoom Logic
   function openLightbox(src, alt) {
     if (!lightbox || !lightboxImg) return;
+    const isEn = getCurrentLang() === 'en';
     lightboxImg.src = src;
-    lightboxImg.alt = alt || 'Imagen ampliada de equipo';
+    lightboxImg.alt = alt || (isEn ? 'Zoomed equipment image' : 'Imagen ampliada de equipo');
     openModal(lightbox, zoomBtn);
   }
 
@@ -2224,12 +2976,40 @@ function initProductJourney() {
   const demoUrl = `demostracion.html?equipo=${encodeURIComponent(currentProduct.id)}#demo-page-form`;
   document.querySelectorAll('a[href="contacto.html"]').forEach(a => { a.href = `contacto.html?equipo=${encodeURIComponent(currentProduct.id)}#main-contact-form`; });
   document.querySelectorAll('a[href="demostracion.html"], a[href="index.html#demostracion"]').forEach(a => { a.href = demoUrl; });
-  if (!document.querySelector('.mobile-product-actions')) {
-   const nav = document.createElement('nav'); nav.className='mobile-product-actions'; nav.setAttribute('aria-label',`Acciones para ${currentProduct.name}`);
-   const quote = document.createElement('a'); quote.className='btn btn-primary'; quote.textContent='Cotizar equipo'; quote.target='_blank'; quote.rel='noopener'; quote.href=`https://wa.me/5215527753215?text=${encodeURIComponent('Hola DATA CNC MX, me interesa cotizar '+currentProduct.name)}`;
-   const demo = document.createElement('a'); demo.className='btn btn-secondary'; demo.textContent='Solicitar demo'; demo.href=demoUrl;
-   nav.append(quote,demo); document.querySelector('main').after(nav); document.body.classList.add('has-product-actions');
+  let mobileNav = document.querySelector('.mobile-product-actions');
+  if (!mobileNav) {
+   mobileNav = document.createElement('nav');
+   mobileNav.className = 'mobile-product-actions';
+   const quote = document.createElement('a');
+   quote.className = 'btn btn-primary';
+   quote.target = '_blank';
+   quote.rel = 'noopener';
+   const demo = document.createElement('a');
+   demo.className = 'btn btn-secondary';
+   demo.href = demoUrl;
+   mobileNav.append(quote, demo);
+   document.querySelector('main').after(mobileNav);
+   document.body.classList.add('has-product-actions');
   }
+  const updateMobileActionsLang = () => {
+   const isEn = getCurrentLang() === 'en';
+   const productName = isEn ? (PRODUCTS_DATA_EN[currentProduct.id]?.name || currentProduct.name) : currentProduct.name;
+   mobileNav.setAttribute('aria-label', isEn ? `Actions for ${productName}` : `Acciones para ${productName}`);
+   const quoteLink = mobileNav.querySelector('a.btn-primary');
+   const demoLink = mobileNav.querySelector('a.btn-secondary');
+   if (quoteLink) {
+    quoteLink.textContent = isEn ? 'Quote equipment' : 'Cotizar equipo';
+    const waText = isEn
+     ? `Hello DATA CNC MX, I would like a quote for ${productName}.`
+     : `Hola DATA CNC MX, me interesa cotizar ${productName}.`;
+    quoteLink.href = `https://wa.me/5215527753215?text=${encodeURIComponent(waText)}`;
+   }
+   if (demoLink) {
+    demoLink.textContent = isEn ? 'Request demo' : 'Solicitar demo';
+   }
+  };
+  updateMobileActionsLang();
+  document.addEventListener('datacnc:langchange', updateMobileActionsLang);
  }
  const product = FORM_PRODUCT_VALUES[new URLSearchParams(location.search).get('equipo')];
  if (product) {
@@ -2242,38 +3022,61 @@ function initProductJourney() {
  title?.setAttribute('aria-live', 'polite');
 }
 function decorateProductCards() {
+ if (document.body.classList.contains('home-page')) return;
+ const isEn = getCurrentLang() === 'en';
  const shortSystemByProduct = {
-  'soldadora-rl-3en1': 'Chiller + alimentador',
-  'soldadora-ra-aire': 'Aire forzado (sin chiller)',
-  'cortadora-4x10': 'Cabezal autofocus + CypCut',
-  'compresor-tornillo': 'Secador + tanque 16 bar',
-  'pintura-hornos': 'Cabina ciclónica + horno',
-  'data-protect': 'Stock CDMX + técnicos'
+  'soldadora-rl-3en1': isEn ? 'Chiller + wire feeder' : 'Chiller + alimentador',
+  'soldadora-ra-aire': isEn ? 'Forced air (chiller-free)' : 'Aire forzado (sin chiller)',
+  'cortadora-4x10': isEn ? 'Autofocus head + CypCut' : 'Cabezal autofocus + CypCut',
+  'compresor-tornillo': isEn ? 'Dryer + 16 bar tank' : 'Secador + tanque 16 bar',
+  'pintura-hornos': isEn ? 'Cyclone booth + oven' : 'Cabina ciclónica + horno',
+  'data-protect': isEn ? 'CDMX stock + engineers' : 'Stock CDMX + técnicos'
  };
  const shortPowerByProduct = {
-  'soldadora-rl-3en1': '220V Bifásico / Trifásico',
-  'soldadora-ra-aire': '220V Monofásico / Bifásico',
-  'cortadora-4x10': 'Industrial Trifásico',
-  'compresor-tornillo': '15 kW · Operación 24/7',
-  'pintura-hornos': 'Gas LP / Natural / Eléctrico',
-  'data-protect': 'Cobertura Nacional'
+  'soldadora-rl-3en1': isEn ? '220V Split / 3-Phase' : '220V Bifásico / Trifásico',
+  'soldadora-ra-aire': isEn ? '220V Single / Split-Phase' : '220V Monofásico / Bifásico',
+  'cortadora-4x10': isEn ? 'Industrial 3-Phase' : 'Industrial Trifásico',
+  'compresor-tornillo': isEn ? '15 kW · 24/7 Operation' : '15 kW · Operación 24/7',
+  'pintura-hornos': isEn ? 'LP / Natural Gas / Electric' : 'Gas LP / Natural / Eléctrico',
+  'data-protect': isEn ? 'Nationwide Coverage' : 'Cobertura Nacional'
  };
+ const applicationMap = isEn
+  ? { soldadura: 'Welding', corte: 'Sheet Cutting', compresores: 'Industrial Air', pintura: 'Coating & Curing', soporte: 'Service & Consumables' }
+  : { soldadura: 'Soldadura', corte: 'Corte de lámina', compresores: 'Aire industrial', pintura: 'Pintura y curado', soporte: 'Servicio y consumibles' };
  document.querySelectorAll('.product-card').forEach(card => {
-  if (card.querySelector('.product-quick-facts')) return;
   const link = card.querySelector('a[href^="ficha-"], a[href="respaldo-tecnico.html"]');
   const product = PRODUCTS_DATA.find(p => p.fichaUrl === link?.getAttribute('href'));
   const content = card.querySelector('.product-content');
   if (!content) return;
-  const labels = document.createElement('div'); labels.className = 'product-labels';
-  card.querySelectorAll('.product-tag, .card-division-badge, .product-power-tag').forEach(tag => labels.appendChild(tag));
-  content.prepend(labels);
+  if (!card.querySelector('.product-labels')) {
+   const labels = document.createElement('div'); labels.className = 'product-labels';
+   card.querySelectorAll('.product-tag, .card-division-badge, .product-power-tag').forEach(tag => labels.appendChild(tag));
+   content.prepend(labels);
+  }
   if (!product) return;
-  const application = {soldadura:'Soldadura',corte:'Corte de lámina',compresores:'Aire industrial',pintura:'Pintura y curado',soporte:'Servicio y consumibles'}[product.category];
-  const system = shortSystemByProduct[product.id] || 'Respaldo técnico';
-  const supply = shortPowerByProduct[product.id] || 'Consultar por modelo';
-  const facts = [['Capacidad',product.powerTag],['Aplicación',application],['Sistema',system],['Operación',supply]];
-  const dl = document.createElement('dl'); dl.className = 'product-quick-facts';
-  facts.forEach(([label,value]) => { const row = document.createElement('div'); const dt = document.createElement('dt'); const dd = document.createElement('dd'); dt.textContent=label; dd.textContent=value; row.append(dt,dd); dl.appendChild(row); });
-  content.querySelector('.product-desc')?.after(dl);
+  const capacityVal = isEn ? (PRODUCTS_DATA_EN[product.id]?.powerTag || product.powerTag) : product.powerTag;
+  const application = applicationMap[product.category];
+  const system = shortSystemByProduct[product.id] || (isEn ? 'Technical support' : 'Respaldo técnico');
+  const supply = shortPowerByProduct[product.id] || (isEn ? 'Inquire by model' : 'Consultar por modelo');
+  const facts = isEn
+   ? [['Capacity', capacityVal], ['Application', application], ['System', system], ['Operation', supply]]
+   : [['Capacidad', capacityVal], ['Aplicación', application], ['Sistema', system], ['Operación', supply]];
+  let dl = card.querySelector('.product-quick-facts');
+  if (!dl) {
+   dl = document.createElement('dl');
+   dl.className = 'product-quick-facts';
+   content.querySelector('.product-desc')?.after(dl);
+  }
+  dl.innerHTML = '';
+  facts.forEach(([label, value]) => {
+   const row = document.createElement('div');
+   const dt = document.createElement('dt');
+   const dd = document.createElement('dd');
+   dt.textContent = label;
+   dd.textContent = value;
+   row.append(dt, dd);
+   dl.appendChild(row);
+  });
  });
 }
+document.addEventListener('datacnc:langchange', decorateProductCards);

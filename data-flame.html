@@ -13,22 +13,27 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261124-uxui-v2">
-  <!-- Detección y Aplicación Inmediata de Tema (Zero-Flash) -->
+  <link rel="stylesheet" href="css/style.css?v=20261207-i18n">
+  <!-- Detección y Aplicación Inmediata de Tema e Idioma (Zero-Flash) -->
   <script>
-    (function() {
+    (function () {
       try {
         var saved = localStorage.getItem('datacnc-theme');
         var theme = saved || 'dark';
         document.documentElement.setAttribute('data-theme', theme);
+        var savedLang = localStorage.getItem('datacnc-lang');
+        var lang = savedLang === 'en' ? 'en' : 'es';
+        document.documentElement.setAttribute('data-lang', lang);
+        document.documentElement.lang = lang === 'en' ? 'en' : 'es-MX';
       } catch (e) {
         document.documentElement.setAttribute('data-theme', 'dark');
+        document.documentElement.setAttribute('data-lang', 'es');
       }
     })();
   </script>
 </head>
 <body>
-  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <a class="skip-link" href="#contenido" data-i18n="skip.link">Saltar al contenido</a>
   <!-- ==========================================================================
        Encabezado Principal y Navegación (Mega-Menú Interactivo)
        ========================================================================== -->
@@ -37,26 +42,26 @@
        ========================================================================== -->
   <header class="site-header" role="banner">
     <div class="container nav-container">
-      <a href="index.html" class="brand-logo" aria-label="DATA CNC MX - Ir al inicio">
-        <img src="assets/images/logo-datacnc-footer-light.png" alt="Logotipo oficial DATA CNC" class="header-brand-img logo-theme-dark">
-        <img src="assets/images/logo-datacnc-header.png" alt="Logotipo oficial DATA CNC" class="header-brand-img logo-theme-light">
+      <a href="index.html" class="brand-logo" aria-label="DATA CNC MX - Ir al inicio" data-i18n-aria="nav.brandAria">
+        <img src="assets/images/logo-datacnc-footer-light.png" alt="Logotipo oficial DATA CNC" data-i18n-alt="brand.logoAlt" class="header-brand-img logo-theme-dark">
+        <img src="assets/images/logo-datacnc-header.png" alt="Logotipo oficial DATA CNC" data-i18n-alt="brand.logoAlt" class="header-brand-img logo-theme-light">
       </a>
 
       <!-- Menú de Enlaces de Escritorio y Móvil con Mega-Menú -->
-      <nav id="menu-principal" class="nav-menu" aria-label="Menú principal">
+      <nav id="menu-principal" class="nav-menu" aria-label="Menú principal" data-i18n-aria="nav.menuAria">
         <div class="nav-item has-dropdown">
           <button type="button" class="nav-link nav-dropdown-trigger" id="dropdown-equipos-btn" aria-haspopup="true" aria-expanded="false" aria-controls="equipos-mega-menu">
-            <span>Equipos</span>
+            <span data-i18n="nav.equipment">Equipos</span>
             <svg class="dropdown-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
           </button>
-          <div class="mega-menu" id="equipos-mega-menu" role="region" aria-label="Catálogo de equipos y divisiones">
+          <div class="mega-menu" id="equipos-mega-menu" role="region" aria-label="Catálogo de equipos y divisiones" data-i18n-aria="nav.megaAria">
             <div class="container mega-menu-inner">
               <!-- Columna 1: DATA Laser -->
               <div class="mega-col">
                 <div class="mega-col-header">
-                  <img src="assets/images/logo-data-laser-light.png" alt="Logotipo DATA Laser" class="mega-brand-logo logo-theme-dark">
-                  <img src="assets/images/logo-data-laser.png" alt="Logotipo DATA Laser" class="mega-brand-logo logo-theme-light">
-                  <span class="mega-division-tag">Fibra Óptica</span>
+                  <img src="assets/images/logo-data-laser-light.png" alt="Logotipo DATA Laser" data-i18n-alt="brand.laserAlt" class="mega-brand-logo logo-theme-dark">
+                  <img src="assets/images/logo-data-laser.png" alt="Logotipo DATA Laser" data-i18n-alt="brand.laserAlt" class="mega-brand-logo logo-theme-light">
+                  <span class="mega-division-tag" data-i18n="mega.laser.tag">Fibra Óptica</span>
                 </div>
                 <ul class="mega-links">
                   <li>
@@ -65,8 +70,8 @@
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
                       </div>
                       <div class="mega-link-text">
-                        <span class="mega-title">Soldadoras Láser</span>
-                        <span class="mega-desc">3 en 1 RL (Chiller) & RA Portátil (Aire)</span>
+                        <span class="mega-title" data-i18n="mega.weld.title">Soldadoras Láser</span>
+                        <span class="mega-desc" data-i18n="mega.weld.desc">3 en 1 RL (Chiller) & RA Portátil (Aire)</span>
                       </div>
                     </a>
                   </li>
@@ -76,8 +81,8 @@
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/><circle cx="15" cy="15" r="2"/></svg>
                       </div>
                       <div class="mega-link-text">
-                        <span class="mega-title">Corte Láser Cama Plana</span>
-                        <span class="mega-desc">Mesa 4x10 (1500 x 3000 mm / 1.5 a 12 kW)</span>
+                        <span class="mega-title" data-i18n="mega.cut.title">Corte Láser Cama Plana</span>
+                        <span class="mega-desc" data-i18n="mega.cut.desc">Mesa 4x10 (1500 x 3000 mm / 1.5 a 12 kW)</span>
                       </div>
                     </a>
                   </li>
@@ -87,9 +92,9 @@
               <!-- Columna 2: DATA CNC -->
               <div class="mega-col">
                 <div class="mega-col-header">
-                  <img src="assets/images/logo-data-cnc-light.png" alt="Logotipo DATA CNC" class="mega-brand-logo logo-theme-dark">
-                  <img src="assets/images/logo-data-cnc.png" alt="Logotipo DATA CNC" class="mega-brand-logo logo-theme-light">
-                  <span class="mega-division-tag">Control & Potencia</span>
+                  <img src="assets/images/logo-data-cnc-light.png" alt="Logotipo DATA CNC" data-i18n-alt="brand.cncAlt" class="mega-brand-logo logo-theme-dark">
+                  <img src="assets/images/logo-data-cnc.png" alt="Logotipo DATA CNC" data-i18n-alt="brand.cncAlt" class="mega-brand-logo logo-theme-light">
+                  <span class="mega-division-tag" data-i18n="mega.cnc.tag">Control & Potencia</span>
                 </div>
                 <ul class="mega-links">
                   <li>
@@ -98,8 +103,8 @@
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
                       </div>
                       <div class="mega-link-text">
-                        <span class="mega-title">Compresores de Tornillo</span>
-                        <span class="mega-desc">10 - 50 HP con secador refrigerativo 24/7</span>
+                        <span class="mega-title" data-i18n="mega.comp.title">Compresores de Tornillo</span>
+                        <span class="mega-desc" data-i18n="mega.comp.desc">10 - 50 HP con secador refrigerativo 24/7</span>
                       </div>
                     </a>
                   </li>
@@ -109,8 +114,8 @@
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
                       </div>
                       <div class="mega-link-text">
-                        <span class="mega-title">Catálogo Completo</span>
-                        <span class="mega-desc">Explorar todas las líneas y modelos</span>
+                        <span class="mega-title" data-i18n="mega.all.title">Catálogo Completo</span>
+                        <span class="mega-desc" data-i18n="mega.all.desc">Explorar todas las líneas y modelos</span>
                       </div>
                     </a>
                   </li>
@@ -120,9 +125,9 @@
               <!-- Columna 3: DATA Flame -->
               <div class="mega-col">
                 <div class="mega-col-header">
-                  <img src="assets/images/logo-data-flame-light.png" alt="Logotipo DATA Flame" class="mega-brand-logo logo-theme-dark">
-                  <img src="assets/images/logo-data-flame.png" alt="Logotipo DATA Flame" class="mega-brand-logo logo-theme-light">
-                  <span class="mega-division-tag">Acabados Térmicos</span>
+                  <img src="assets/images/logo-data-flame-light.png" alt="Logotipo DATA Flame" data-i18n-alt="brand.flameAlt" class="mega-brand-logo logo-theme-dark">
+                  <img src="assets/images/logo-data-flame.png" alt="Logotipo DATA Flame" data-i18n-alt="brand.flameAlt" class="mega-brand-logo logo-theme-light">
+                  <span class="mega-division-tag" data-i18n="mega.flame.tag">Acabados Térmicos</span>
                 </div>
                 <ul class="mega-links">
                   <li>
@@ -131,8 +136,8 @@
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
                       </div>
                       <div class="mega-link-text">
-                        <span class="mega-title">Pintura & Hornos</span>
-                        <span class="mega-desc">Cabinas electrostáticas y curado 250°C</span>
+                        <span class="mega-title" data-i18n="mega.paint.title">Pintura & Hornos</span>
+                        <span class="mega-desc" data-i18n="mega.paint.desc">Cabinas electrostáticas y curado 250°C</span>
                       </div>
                     </a>
                   </li>
@@ -142,26 +147,32 @@
               <!-- Columna 4: Destacado / Asesoría -->
               <div class="mega-col">
                 <div class="mega-featured-card">
-                  <span class="badge">Showroom CDMX</span>
-                  <h4>Prueba los equipos en vivo</h4>
-                  <p>Trae tus propios materiales a Iztapalapa y prueba soldadura, corte y acabados en tiempo real.</p>
-                  <a href="demostracion.html" class="btn">Agendar demostración</a>
+                  <span class="badge" data-i18n="mega.featured.badge">Showroom CDMX</span>
+                  <h4 data-i18n="mega.featured.title">Prueba los equipos en vivo</h4>
+                  <p data-i18n="mega.featured.desc">Trae tus propios materiales a Iztapalapa y prueba soldadura, corte y acabados en tiempo real.</p>
+                  <a href="demostracion.html" class="btn" data-i18n="mega.featured.cta">Agendar demostración</a>
                 </div>
               </div>
             </div>
           </div>
         </div>
-        <a href="respaldo-tecnico.html" class="nav-link">Respaldo técnico</a>
-        <a href="demostracion.html" class="nav-link">Demostración</a>
-        <a href="nosotros.html" class="nav-link">Nosotros</a>
-        <a href="contacto.html" class="nav-link">Contacto</a>
-        <a href="contacto.html" class="btn btn-primary nav-mobile-cta">Cotizar equipo</a>
+        <a href="respaldo-tecnico.html" class="nav-link" data-i18n="nav.support">Respaldo técnico</a>
+        <a href="demostracion.html" class="nav-link" data-i18n="nav.demo">Demostración</a>
+        <a href="nosotros.html" class="nav-link" data-i18n="nav.about">Nosotros</a>
+        <a href="contacto.html" class="nav-link" data-i18n="nav.contact">Contacto</a>
+        <a href="contacto.html" class="btn btn-primary nav-mobile-cta" data-i18n="nav.mobileCta">Cotizar equipo</a>
       </nav>
 
       <!-- Acciones de Cabecera -->
       <div class="nav-actions">
-                <!-- Selector de Tema Dual (Claro / Oscuro) -->
-        <button id="theme-toggle" class="theme-toggle-btn" type="button" aria-label="Cambiar a modo claro u oscuro" title="Cambiar tema">
+        <!-- Selector de Idioma (Español / Inglés) -->
+        <button id="lang-toggle" class="lang-toggle-btn" type="button" aria-label="Cambiar idioma a inglés" title="Switch to English" aria-pressed="false">
+          <span class="lang-toggle-option is-active" data-lang-option="es">ES</span>
+          <span class="lang-toggle-sep" aria-hidden="true">/</span>
+          <span class="lang-toggle-option" data-lang-option="en">EN</span>
+        </button>
+        <!-- Selector de Tema Dual (Claro / Oscuro) -->
+        <button id="theme-toggle" class="theme-toggle-btn" type="button" aria-label="Cambiar a modo claro u oscuro" title="Cambiar tema" data-i18n-aria="nav.themeAria">
           <span class="theme-toggle-track">
             <span class="theme-toggle-icon sun-icon">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
@@ -172,22 +183,22 @@
             <span class="theme-toggle-thumb"></span>
           </span>
         </button>
-        <a href="tel:+525527753215" class="nav-phone" title="Llamada directa">
+        <a href="tel:+525527753215" class="nav-phone" title="Llamada directa" data-i18n-title="nav.phoneTitle">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
           <span>55 2775 3215</span>
         </a>
-        <a href="contacto.html" class="btn btn-primary btn-sm">Cotizar</a>
-        <button class="menu-toggle" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="menu-principal">
+        <a href="contacto.html" class="btn btn-primary btn-sm" data-i18n="nav.quote">Cotizar</a>
+        <button class="menu-toggle" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="menu-principal" data-i18n-aria="nav.menuToggleOpen">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
         </button>
       </div>
     </div>
   </header>
 
-  <nav class="breadcrumbs-nav" aria-label="Ruta de navegación">
+  <nav class="breadcrumbs-nav" aria-label="Ruta de navegación" data-i18n-aria="nav.bcAria">
     <div class="container">
       <ol class="breadcrumbs-list">
-        <li class="breadcrumb-item"><a href="index.html">Inicio</a></li><li class="breadcrumb-separator"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg></li><li class="breadcrumb-item"><a href="equipos.html">Equipos</a></li><li class="breadcrumb-separator"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg></li><li class="breadcrumb-item current" aria-current="page">DATA Flame</li>
+        <li class="breadcrumb-item"><a href="index.html" data-i18n="bc.home">Inicio</a></li><li class="breadcrumb-separator"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg></li><li class="breadcrumb-item"><a href="equipos.html" data-i18n="bc.equipment">Equipos</a></li><li class="breadcrumb-separator"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg></li><li class="breadcrumb-item current" aria-current="page" data-i18n="bc.flame">DATA Flame</li>
       </ol>
     </div>
   </nav>
@@ -196,11 +207,11 @@
     <section class="category-hero">
       <div class="container category-hero-inner">
         <div class="category-brand-badge">
-          <img src="assets/images/logo-data-flame.png" alt="División DATA Flame">
-          <span style="font-size: 0.78rem; font-weight: 800; color: #b35924; letter-spacing: 0.05em;">ACABADOS TÉRMICOS</span>
+          <img src="assets/images/logo-data-flame.png" alt="División DATA Flame" data-i18n-alt="brand.flameAlt">
+          <span style="font-size: 0.78rem; font-weight: 800; color: #b35924; letter-spacing: 0.05em;" data-i18n="flame.badge">ACABADOS TÉRMICOS</span>
         </div>
-        <h1 class="category-title">Línea DATA FLAME: Pintura en Polvo y Hornos</h1>
-        <p class="category-desc">
+        <h1 class="category-title" data-i18n="flame.title">Línea DATA FLAME: Pintura en Polvo y Hornos</h1>
+        <p class="category-desc" data-i18n="flame.desc">
           Cabinas de aplicación con ciclón recuperador al 98% y hornos de polimerización de alta eficiencia térmica para piezas metálicas, perfiles y ensambles industriales.
         </p>
       </div>
@@ -211,42 +222,42 @@
         <div style="max-width: 850px; margin: 0 auto 3rem;">
           <article class="product-card">
             <div class="product-thumb-wrapper" style="height: 340px;">
-              <span class="product-tag">Acabados Industriales</span>
+              <span class="product-tag" data-i18n="flame.c.tag">Acabados Industriales</span>
               <div class="card-division-badge">
                 <img src="assets/images/logo-data-flame.png" alt="DATA Flame">
                 <span>DATA Flame</span>
               </div>
-              <span class="product-power-tag">Gas / Eléctrico</span>
+              <span class="product-power-tag" data-i18n="flame.c.power">Gas / Eléctrico</span>
               <a href="ficha-data-flame.html" class="product-thumb-link">
-                <img class="product-thumb" src="assets/images/data-flame-gal-frontal.jpg" alt="Cabina de Pintura y Horno DATA Flame" width="2752" height="1536" loading="lazy">
+                <img class="product-thumb" src="assets/images/data-flame-gal-frontal.jpg" alt="Cabina de Pintura y Horno DATA Flame" data-i18n-alt="flame.imgAlt" width="2752" height="1536" loading="lazy">
               </a>
             </div>
             <div class="product-content">
-              <h2 class="product-title"><a href="ficha-data-flame.html">Sistema Integral DATA FLAME: Cabina de Pintura y Horno</a></h2>
-              <p class="product-desc">Pistola electrostática de cascada de 100 kV, cabina con filtración ciclónica y horno con recirculación forzada de aire caliente.</p>
+              <h2 class="product-title"><a href="ficha-data-flame.html" data-i18n="flame.c.title">Sistema Integral DATA FLAME: Cabina de Pintura y Horno</a></h2>
+              <p class="product-desc" data-i18n="flame.c.desc">Pistola electrostática de cascada de 100 kV, cabina con filtración ciclónica y horno con recirculación forzada de aire caliente.</p>
               
               <div class="ficha-highlights-grid" style="margin: 1.5rem 0;">
                 <div class="highlight-box">
-                  <span class="highlight-label">Voltaje Pistola</span>
+                  <span class="highlight-label" data-i18n="flame.h.l1">Voltaje Pistola</span>
                   <span class="highlight-value">100 kV</span>
                 </div>
                 <div class="highlight-box">
-                  <span class="highlight-label">Temperatura Horno</span>
-                  <span class="highlight-value">Hasta 250°C</span>
+                  <span class="highlight-label" data-i18n="flame.h.l2">Temperatura Horno</span>
+                  <span class="highlight-value" data-i18n="flame.h.v2">Hasta 250°C</span>
                 </div>
                 <div class="highlight-box">
-                  <span class="highlight-label">Recuperación</span>
-                  <span class="highlight-value">98% Polvo</span>
+                  <span class="highlight-label" data-i18n="flame.h.l3">Recuperación</span>
+                  <span class="highlight-value" data-i18n="flame.h.v3">98% Polvo</span>
                 </div>
                 <div class="highlight-box">
-                  <span class="highlight-label">Aislamiento</span>
-                  <span class="highlight-value">Lana Mineral 100mm</span>
+                  <span class="highlight-label" data-i18n="flame.h.l4">Aislamiento</span>
+                  <span class="highlight-value" data-i18n="flame.h.v4">Lana Mineral 100mm</span>
                 </div>
               </div>
 
               <div class="product-actions">
-                <a href="ficha-data-flame.html" class="btn btn-secondary btn-ver-ficha">Ver Ficha Técnica Completa</a>
-                <a href="https://wa.me/5215527753215?text=Hola%20DATA%20CNC%20MX,%20me%20interesa%20cotizar%20la%20L%C3%ADnea%20DATA%20FLAME" target="_blank" rel="noopener" class="btn btn-primary">Cotizar Línea</a>
+                <a href="ficha-data-flame.html" class="btn btn-secondary btn-ver-ficha" data-i18n="flame.c.cta1">Ver Ficha Técnica Completa</a>
+                <a href="https://wa.me/5215527753215?text=Hola%20DATA%20CNC%20MX,%20me%20interesa%20cotizar%20la%20L%C3%ADnea%20DATA%20FLAME" target="_blank" rel="noopener" class="btn btn-primary" data-i18n="flame.c.cta2">Cotizar Línea</a>
               </div>
             </div>
           </article>
@@ -264,73 +275,73 @@
     <div class="container footer-grid">
       <div class="footer-col brand-col">
         <a href="index.html" class="brand-logo" aria-label="DATA CNC MX">
-          <img src="assets/images/logo-datacnc-footer-light.png" alt="Logotipo oficial DATA CNC MX" class="footer-brand-img" width="185" height="42" loading="lazy" decoding="async">
+          <img src="assets/images/logo-datacnc-footer-light.png" alt="Logotipo oficial DATA CNC MX" data-i18n-alt="footer.logoAlt" class="footer-brand-img" width="185" height="42" loading="lazy" decoding="async">
         </a>
-        <p class="footer-text">
+        <p class="footer-text" data-i18n="footer.desc">
           Líderes en importación, venta, puesta a punto y mantenimiento preventivo/correctivo de maquinaria industrial láser y CNC en México.
         </p>
         <div class="footer-cert">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
-          <span>Póliza Oficial DATA PROTECT: Garantía y refacciones en stock nacional.</span>
+          <span data-i18n="footer.cert">Póliza Oficial DATA PROTECT: Garantía y refacciones en stock nacional.</span>
         </div>
       </div>
 
       <div class="footer-col">
-        <h4 class="footer-heading">Divisiones</h4>
+        <h4 class="footer-heading" data-i18n="footer.col1">Divisiones</h4>
         <ul class="footer-links">
-          <li><a href="soldadura-laser.html">DATA Laser · Soldadoras 3 en 1</a></li>
-          <li><a href="corte-laser.html">DATA Laser · Corte Cama Plana 4x10</a></li>
-          <li><a href="compresores.html">DATA CNC · Compresores de Tornillo</a></li>
-          <li><a href="data-flame.html">DATA Flame · Pintura y Hornos</a></li>
-          <li><a href="equipos.html">Catálogo Completo de Equipos</a></li>
+          <li><a href="soldadura-laser.html" data-i18n="footer.col1.l1">DATA Laser · Soldadoras 3 en 1</a></li>
+          <li><a href="corte-laser.html" data-i18n="footer.col1.l2">DATA Laser · Corte Cama Plana 4x10</a></li>
+          <li><a href="compresores.html" data-i18n="footer.col1.l3">DATA CNC · Compresores de Tornillo</a></li>
+          <li><a href="data-flame.html" data-i18n="footer.col1.l4">DATA Flame · Pintura y Hornos</a></li>
+          <li><a href="equipos.html" data-i18n="footer.col1.l5">Catálogo Completo de Equipos</a></li>
         </ul>
       </div>
 
       <div class="footer-col">
-        <h4 class="footer-heading">Soporte y Demostraciones</h4>
+        <h4 class="footer-heading" data-i18n="footer.col2">Soporte y Demostraciones</h4>
         <ul class="footer-links">
-          <li><a href="demostracion.html">Agendar Demostración en Vivo</a></li>
-          <li><a href="respaldo-tecnico.html">Póliza de Servicio DATA PROTECT</a></li>
-          <li><a href="nosotros.html">Showroom y Taller en CDMX</a></li>
-          <li><a href="contacto.html">Contacto y Cotizaciones</a></li>
+          <li><a href="demostracion.html" data-i18n="footer.col2.l1">Agendar Demostración en Vivo</a></li>
+          <li><a href="respaldo-tecnico.html" data-i18n="footer.col2.l2">Póliza de Servicio DATA PROTECT</a></li>
+          <li><a href="nosotros.html" data-i18n="footer.col2.l3">Showroom y Taller en CDMX</a></li>
+          <li><a href="contacto.html" data-i18n="footer.col2.l4">Contacto y Cotizaciones</a></li>
         </ul>
       </div>
 
       <div class="footer-col">
-        <h4 class="footer-heading">Atención y Showroom</h4>
-        <p class="footer-contact-line"><strong>Teléfono:</strong> <a href="tel:+525527753215">+52 55 2775 3215</a></p>
+        <h4 class="footer-heading" data-i18n="footer.col3">Atención y Showroom</h4>
+        <p class="footer-contact-line" data-i18n-html="footer.phone"><strong>Teléfono:</strong> <a href="tel:+525527753215">+52 55 2775 3215</a></p>
         <p class="footer-contact-line"><strong>WhatsApp:</strong> <a href="https://wa.me/5215527753215" target="_blank" rel="noopener">+52 1 55 2775 3215</a></p>
-        <p class="footer-contact-line"><strong>Correo:</strong> <a href="mailto:ventas@datacncmx.com">ventas@datacncmx.com</a></p>
-        <p class="footer-contact-line"><strong>Ubicación:</strong> C. José María de Joaristi 235, San Juan, Iztapalapa, C.P. 09830, CDMX</p>
+        <p class="footer-contact-line" data-i18n-html="footer.email"><strong>Correo:</strong> <a href="mailto:ventas@datacncmx.com">ventas@datacncmx.com</a></p>
+        <p class="footer-contact-line" data-i18n-html="footer.address"><strong>Ubicación:</strong> C. José María de Joaristi 235, San Juan, Iztapalapa, C.P. 09830, CDMX</p>
       </div>
     </div>
 
     <div class="container footer-bottom">
-      <p>&copy; 2026 DATA CNC MX. Todos los derechos reservados. Equipos láser industriales con soporte garantizado en México.</p>
+      <p data-i18n="footer.copy">&copy; 2026 DATA CNC MX. Todos los derechos reservados. Equipos láser industriales con soporte garantizado en México.</p>
       <div class="footer-bottom-links">
-        <a href="index.html">Inicio</a>
-        <a href="equipos.html">Equipos</a>
-        <a href="respaldo-tecnico.html">Respaldo Técnico</a>
-        <a href="contacto.html">Contacto</a>
+        <a href="index.html" data-i18n="footer.b1">Inicio</a>
+        <a href="equipos.html" data-i18n="footer.b2">Equipos</a>
+        <a href="respaldo-tecnico.html" data-i18n="footer.b3">Respaldo Técnico</a>
+        <a href="contacto.html" data-i18n="footer.b4">Contacto</a>
       </div>
     </div>
   </footer>
 
   <!-- Botón Flotante Oficial de WhatsApp -->
-  <a href="https://wa.me/5215527753215?text=Hola%20DATA%20CNC%20MX,%20me%20gustar%C3%ADa%20recibir%20asesor%C3%ADa%20personalizada." class="floating-whatsapp" target="_blank" rel="noopener" aria-label="Contactar a DATA CNC MX por WhatsApp">
+  <a href="https://wa.me/5215527753215?text=Hola%20DATA%20CNC%20MX,%20me%20gustar%C3%ADa%20recibir%20asesor%C3%ADa%20personalizada." class="floating-whatsapp" target="_blank" rel="noopener" aria-label="Contactar a DATA CNC MX por WhatsApp" data-i18n-aria="wa.aria">
     <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
   </a>
 
   <!-- Modal Lightbox para Vista Ampliada (Zoom) -->
-  <div id="lightbox-modal" class="lightbox-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Visualizador de imagen en alta resolución">
+  <div id="lightbox-modal" class="lightbox-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Visualizador de imagen en alta resolución" data-i18n-aria="lightbox.aria">
     <div class="lightbox-content">
-      <button class="lightbox-close-btn" id="lightbox-close-btn" aria-label="Cerrar vista ampliada">
+      <button class="lightbox-close-btn" id="lightbox-close-btn" aria-label="Cerrar vista ampliada" data-i18n-aria="lightbox.closeAria">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
       </button>
-      <img id="lightbox-img" src="" alt="Imagen ampliada">
+      <img id="lightbox-img" src="" alt="Imagen ampliada" data-i18n-alt="lightbox.imgAlt">
     </div>
   </div>
 
-  <script defer src="js/main.js?v=20261126-gal2"></script>
+  <script defer src="js/main.js?v=20261207-i18n"></script>
 </body>
 </html>

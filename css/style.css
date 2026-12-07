@@ -5304,8 +5304,8 @@ button:disabled, .btn[aria-disabled="true"] { cursor:not-allowed; box-shadow:non
   }
 }
 
-/* Selector de idioma ES / EN en portada */
-.home-page .lang-toggle-btn {
+/* Selector de idioma ES / EN */
+.lang-toggle-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -5325,27 +5325,27 @@ button:disabled, .btn[aria-disabled="true"] { cursor:not-allowed; box-shadow:non
   transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
 }
 
-.home-page .lang-toggle-btn:hover {
+.lang-toggle-btn:hover {
   border-color: var(--brand);
   color: var(--text-main);
 }
 
-.home-page .lang-toggle-btn:focus-visible {
+.lang-toggle-btn:focus-visible {
   outline: 3px solid var(--focus-ring);
   outline-offset: 2px;
 }
 
-.home-page .lang-toggle-option {
+.lang-toggle-option {
   color: var(--text-dim);
   transition: color 0.15s ease;
 }
 
-.home-page .lang-toggle-option.is-active {
+.lang-toggle-option.is-active {
   color: var(--text-main);
   font-weight: 700;
 }
 
-.home-page .lang-toggle-sep {
+.lang-toggle-sep {
   opacity: 0.45;
 }
 
@@ -5363,7 +5363,7 @@ button:disabled, .btn[aria-disabled="true"] { cursor:not-allowed; box-shadow:non
     max-width: 78px;
   }
 
-  .home-page .lang-toggle-btn {
+  .lang-toggle-btn {
     min-height: 34px;
     padding: 0 0.45rem;
     gap: 0.18rem;
@@ -6297,5 +6297,40 @@ button:disabled, .btn[aria-disabled="true"] { cursor:not-allowed; box-shadow:non
 
   .home-page .sla-remote-tag {
     font-size: 0.86rem;
+  }
+}
+
+/* Correcciones de legibilidad y escala de los banners de producto. */
+.hero-showcase #hero-slide-desc,
+.hero-showcase .hero-spec-label,
+.hero-showcase .hero-spec-value,
+.hero-showcase .hero-showcase-guarantee {
+  color: #f1f5f9;
+  text-shadow: 0 1px 4px #000;
+}
+.hero-showcase .hero-spec-label { opacity: 1; }
+.hero-showcase #hero-slide-demo {
+  background: #121a18;
+  border-color: #a7c8b8;
+  color: #fff;
+}
+.hero-showcase .hero-showcase-guarantee {
+  width: fit-content;
+  padding: .65rem .8rem;
+  border-radius: 8px;
+  background: #121a18;
+  font-size: .875rem;
+}
+@media (min-width: 768px) {
+  .hero-slide--compressor img,
+  .hero-slide--flame img {
+    left: auto;
+    margin-left: auto;
+    width: 62%;
+    height: 88%;
+    margin-top: 4%;
+    object-fit: contain;
+    object-position: center;
+    transform-origin: center;
   }
 }
