@@ -833,9 +833,10 @@ h1, h2, h3, h4, .brand-font {
 
 .protect-visual img {
   width: 100%;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-  object-position: center 68%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  object-position: center;
   display: block;
 }
 
@@ -1816,7 +1817,7 @@ body.modal-open {
     grid-template-columns: 1fr;
   }
   .protect-visual img {
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 16 / 9;
   }
 
   .about-values {
