@@ -190,7 +190,7 @@ const EN_HOME_I18N = {
 
   'gal.zoomBtn': 'View full size',
   'ficha.specsTitle': 'Official Technical Specifications',
-  'ficha.printBtn': 'Print Technical Datasheet (PDF)',
+  'ficha.printBtn': 'Download Technical Datasheet (PDF)',
   'ficha.quoteWaBtn': 'Quote via WhatsApp',
   'ficha.demoBtn': 'Book Showroom Demo',
   'ficha.demoBtnShort': 'Book a Demo',
