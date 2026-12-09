@@ -763,8 +763,8 @@ h1, h2, h3, h4, .brand-font {
 
 .protect-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
-  gap: 3.5rem;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  gap: 3rem;
   align-items: center;
 }
 
@@ -824,14 +824,19 @@ h1, h2, h3, h4, .brand-font {
 .protect-visual {
   position: relative;
   text-align: center;
+  background: #0b0f10;
+  border: 1px solid var(--border-accent);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card), 0 0 28px var(--brand-glow);
+  overflow: hidden;
 }
 
 .protect-visual img {
   width: 100%;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 16 / 10;
   object-fit: cover;
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-card);
+  object-position: center 68%;
+  display: block;
 }
 
 .category-hero-inner.protect-hero-split {
@@ -1811,7 +1816,7 @@ body.modal-open {
     grid-template-columns: 1fr;
   }
   .protect-visual img {
-    aspect-ratio: 3 / 2;
+    aspect-ratio: 16 / 10;
   }
 
   .about-values {
