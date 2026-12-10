@@ -427,6 +427,8 @@ const EN_HOME_I18N = {
   'cont.emailTitle': 'Email',
   'cont.emailDesc': 'Formal quotes and tenders',
   'cont.locTitle': 'Location & Showroom',
+  'cont.socialTitle': 'Social Media',
+  'cont.socialDesc': 'Videos, installations, and equipment in action',
   'cont.formTitle': 'Request your quote',
   'cont.formDesc': 'Fill in your details to prepare a formal quote request via WhatsApp.',
   'cont.hintTop': 'We only need your name, phone, and equipment to get started.',

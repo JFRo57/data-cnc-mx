@@ -3946,6 +3946,72 @@ form { scroll-margin-top:calc(var(--header-height) + 1.5rem); }
 .footer-cert { display:flex; align-items:flex-start; gap:.65rem; margin-top:1rem; font-size:.85rem; }
 .footer-cert svg { flex:none; margin-top:.2rem; }
 .footer-bottom-links { display:flex; flex-wrap:wrap; gap:.5rem 1rem; }
+.footer-social-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 0.85rem; }
+.footer-social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 34px;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+.footer-social-link:hover,
+.footer-social-link:focus-visible {
+  border-color: var(--accent-primary);
+  background: rgba(94, 148, 114, 0.12);
+  color: var(--text-main);
+  transform: translateY(-1px);
+}
+.footer-social-link svg { flex-shrink: 0; }
+.contact-social-links { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
+.footer-social-bar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 1.75rem 0 1.25rem;
+}
+.footer-social-circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: transparent;
+  color: rgba(248, 250, 252, 0.88);
+  border: none;
+  text-decoration: none;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+.footer-social-circle svg {
+  width: 22px;
+  height: 22px;
+}
+.footer-social-circle:hover,
+.footer-social-circle:focus-visible {
+  background: transparent;
+  color: var(--accent-primary);
+  transform: translateY(-2px);
+}
+[data-theme="light"] .footer-social-circle {
+  background: transparent;
+  color: #161b22;
+  border: none;
+}
+[data-theme="light"] .footer-social-circle:hover,
+[data-theme="light"] .footer-social-circle:focus-visible {
+  background: transparent;
+  color: var(--accent-primary);
+}
 .footer-col { min-width:0; overflow-wrap:anywhere; }
 @media(max-width:992px) { .coverage-layout { grid-template-columns:1fr; } }
 @media(max-width:640px) {
