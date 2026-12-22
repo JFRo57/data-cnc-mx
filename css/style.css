@@ -2403,8 +2403,8 @@ body.modal-open {
 .gallery-main-viewport {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 10;
-  background: #ffffff;
+  aspect-ratio: 16 / 9;
+  background: #0D1218;
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   overflow: hidden;
@@ -2412,6 +2412,7 @@ body.modal-open {
   display: flex;
   align-items: center;
   justify-content: center;
+  touch-action: pan-y;
 }
 
 .gallery-main-media {
@@ -2419,7 +2420,41 @@ body.modal-open {
   height: 100%;
   object-fit: contain;
   transition: opacity 0.25s ease;
-  background: radial-gradient(circle, #ffffff 40%, #f0f4f1 100%);
+  background: #0D1218;
+  cursor: zoom-in;
+}
+
+.gallery-nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(13, 18, 24, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #f8fafc;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 6;
+  transition: background var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.gallery-nav-btn--prev { left: 0.75rem; }
+.gallery-nav-btn--next { right: 0.75rem; }
+
+.gallery-nav-btn:hover,
+.gallery-nav-btn:focus-visible {
+  background: #174536;
+  border-color: #284F42;
+  color: #ffffff;
+}
+
+.product-gallery.is-single .gallery-nav-btn,
+.product-gallery.is-single .gallery-thumbs-strip {
+  display: none;
 }
 
 video.gallery-main-media {
@@ -2469,22 +2504,59 @@ video.gallery-main-media {
   text-transform: uppercase;
 }
 
+/* Barra de categorías de galería */
+.gallery-categories-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+.gallery-cat-pill {
+  padding: 0.32rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card);
+  color: var(--text-muted);
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.gallery-cat-pill:hover,
+.gallery-cat-pill:focus-visible {
+  border-color: #284F42;
+  color: var(--text-main);
+}
+
+.gallery-cat-pill.active {
+  background: #174536;
+  border-color: #284F42;
+  color: #ffffff;
+}
+
 /* Tira de Miniaturas */
 .gallery-thumbs-strip {
   display: flex;
-  gap: 0.65rem;
+  gap: 0.6rem;
   overflow-x: auto;
   padding: 0.25rem 0 0.5rem;
   scroll-behavior: smooth;
+  scroll-snap-type: x proximity;
   -webkit-overflow-scrolling: touch;
 }
 
+.gallery-thumb-btn.is-hidden-cat {
+  display: none;
+}
+
 .gallery-thumb-btn {
-  flex: 0 0 84px;
-  height: 64px;
+  flex: 0 0 112px;
+  height: 63px;
   border: 2px solid var(--border-subtle);
   border-radius: var(--radius-sm);
-  background: #ffffff;
+  background: #0D1218;
   overflow: hidden;
   cursor: pointer;
   position: relative;
@@ -2495,7 +2567,8 @@ video.gallery-main-media {
 .gallery-thumb-btn img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  background: #0D1218;
 }
 
 .gallery-thumb-btn:hover {
@@ -2637,7 +2710,7 @@ video.gallery-main-media {
 
 .ficha-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr);
+  grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr);
   gap: 2.5rem;
   align-items: start;
   margin-bottom: 4rem;
@@ -3817,7 +3890,7 @@ video.gallery-main-media {
 .specs-grid { grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr)); }
 .specs-keyvalue-table { table-layout:fixed; overflow-wrap:anywhere; }
 @media(max-width:640px) {
- .gallery-main-viewport { aspect-ratio:4/3; }
+ .gallery-main-viewport { aspect-ratio:16/9; }
  .gallery-media-type-badge { max-width:calc(100% - 2rem); white-space:normal; }
  .header-brand-img { width:auto !important; max-width:110px; object-fit:contain; }
 }
