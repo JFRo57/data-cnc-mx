@@ -36,7 +36,7 @@
 
   <!-- Estilos CSS y Precarga LCP -->
   <link rel="preload" as="image" href="assets/images/soldadora-rl-studio.jpg" fetchpriority="high">
-  <link rel="stylesheet" href="css/style.css?v=20261228-banner-rail">
+  <link rel="stylesheet" href="css/style.css?v=20261228-banner-mobile-center">
   <!-- Marcado Estructurado JSON-LD -->
   <script type="application/ld+json">
   {
@@ -316,6 +316,15 @@
               primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB">
               <feOffset in="SourceGraphic" dx="-0.998" x="0" y="0" width="0.002" height="1" result="edge" />
               <feTile in="edge" x="0.998" y="0" width="0.082" height="1" result="extension" />
+              <feMerge>
+                <feMergeNode in="extension" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+            <filter id="hero-photo-mobile-edge" x="0" y="0" width="150%" height="100%"
+              primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB">
+              <feOffset in="SourceGraphic" dx="-0.993" x="0" y="0" width="0.007" height="1" result="edge" />
+              <feTile in="edge" x="0.993" y="0" width="0.507" height="1" result="extension" />
               <feMerge>
                 <feMergeNode in="extension" />
                 <feMergeNode in="SourceGraphic" />

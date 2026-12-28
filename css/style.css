@@ -4790,6 +4790,20 @@ button:disabled, .btn[aria-disabled="true"] { cursor:not-allowed; box-shadow:non
   }
 }
 
+@media (max-width: 767.98px),
+  (max-width: 1023.98px) and (max-height: 500px) and (orientation: landscape) {
+  .hero-slides-layer {
+    container-type: size;
+  }
+
+  .hero-slide img {
+    --hero-painted-width: max(100cqw, calc(100cqh * var(--hero-photo-ratio, 1.792)));
+    /* Centra el equipo según su distancia al borde derecho de la foto. */
+    translate: min(0px, calc(var(--hero-painted-width) * var(--hero-mobile-inset) * var(--hero-photo-scale, 1) - 50cqw));
+    filter: url("#hero-photo-mobile-edge");
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero-slide,
   .hero-slide.is-active img,
@@ -4817,25 +4831,34 @@ button:disabled, .btn[aria-disabled="true"] { cursor:not-allowed; box-shadow:non
 }
 
 /* Ajustes por equipo sobre el mismo encuadre de ancho completo. */
+.hero-slide--rl {
+  --hero-mobile-inset: 0.1865;
+}
+
 .hero-slide--rl.is-active {
   filter: blur(0) brightness(1.2);
 }
 
 .hero-slide--cutter {
   --hero-photo-y: 32%;
+  --hero-photo-ratio: 1.778;
+  --hero-mobile-inset: 0.254;
 }
 
 .hero-slide--ra {
   --hero-photo-scale: 1.12;
+  --hero-mobile-inset: 0.181;
 }
 
 .hero-slide--compressor {
   --hero-photo-y: 55%;
+  --hero-mobile-inset: 0.219;
 }
 
 .hero-slide--flame {
   --hero-photo-y: 56%;
   --hero-photo-scale: 1.04;
+  --hero-mobile-inset: 0.1705;
 }
 
 .hero-showcase-copy {
