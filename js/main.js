@@ -414,6 +414,7 @@ const EN_HOME_I18N = {
   'about.galDesc': 'Explore views of our equipment and weld seams. Book a visit to tour our showroom in CDMX.',
 
   'about.visitsTitle': 'Technical visits and demonstrations',
+  'about.visitsClose': 'Close',
   'about.visitsDesc': 'See how we explain our equipment, review sample parts and provide guidance in the workshop.',
 
   // contacto.html
@@ -1934,6 +1935,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initProductCatalog();
   decorateProductCards();
   initModals();
+  initVisitsGallery();
   initProductGallery();
   initContactForm();
   initDemoScheduler();
@@ -2844,6 +2846,27 @@ function showToast(message) {
 /* ==========================================================================
    Galería Interactiva Multimedia (Fotos, Video Operativo y Zoom Lightbox)
    ========================================================================== */
+function initVisitsGallery() {
+  const lightbox = document.getElementById('visits-lightbox');
+  if (!lightbox) return;
+
+  const lightboxImage = lightbox.querySelector('img');
+  document.querySelectorAll('.visits-gallery .visits-photo').forEach(photo => {
+    photo.addEventListener('click', event => {
+      if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      event.preventDefault();
+      lightboxImage.src = photo.href;
+      lightboxImage.alt = photo.querySelector('img').alt;
+      openModal(lightbox, photo);
+    });
+  });
+
+  lightbox.querySelector('.lightbox-close-btn').addEventListener('click', () => closeModal(lightbox));
+  lightbox.addEventListener('click', event => {
+    if (event.target === lightbox) closeModal(lightbox);
+  });
+}
+
 function initProductGallery() {
   const galleries = document.querySelectorAll('.product-gallery');
   if (!galleries.length) return;

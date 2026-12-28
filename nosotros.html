@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261222-visitas">
+  <link rel="stylesheet" href="css/style.css?v=20261228-visitas-lightbox">
   <!-- Detección y Aplicación Inmediata de Tema e Idioma (Zero-Flash) -->
   <script>
     (function () {
@@ -290,28 +290,28 @@
           <p class="section-desc" data-i18n="about.visitsDesc">Así mostramos los equipos, revisamos piezas de prueba y damos asesoría en el taller.</p>
         </div>
         <div class="visits-gallery">
-          <a class="img-zoom-card visits-photo" href="assets/images/visitas/visita-1679.webp" target="_blank" rel="noopener">
+          <a class="img-zoom-card visits-photo" href="assets/images/visitas/visita-1679.webp" aria-haspopup="dialog" aria-controls="visits-lightbox">
             <img src="assets/images/visitas/visita-1679.webp" width="960" height="1440" alt="Grupo observando una pieza metálica durante una demostración" data-i18n-alt="about.visit1679Alt" loading="lazy" decoding="async">
           </a>
-          <a class="img-zoom-card visits-photo" href="assets/images/visitas/visita-1021.webp" target="_blank" rel="noopener">
+          <a class="img-zoom-card visits-photo" href="assets/images/visitas/visita-1021.webp" aria-haspopup="dialog" aria-controls="visits-lightbox">
             <img src="assets/images/visitas/visita-1021.webp" width="960" height="1440" alt="Explicación de un equipo en el taller" data-i18n-alt="about.visit1021Alt" loading="lazy" decoding="async">
           </a>
-          <a class="img-zoom-card visits-photo" href="assets/images/visitas/visita-1191.webp" target="_blank" rel="noopener">
+          <a class="img-zoom-card visits-photo" href="assets/images/visitas/visita-1191.webp" aria-haspopup="dialog" aria-controls="visits-lightbox">
             <img src="assets/images/visitas/visita-1191.webp" width="960" height="1440" alt="Participantes revisando los controles de un equipo" data-i18n-alt="about.visit1191Alt" loading="lazy" decoding="async">
           </a>
-          <a class="img-zoom-card visits-photo" href="assets/images/visitas/visita-1257.webp" target="_blank" rel="noopener">
+          <a class="img-zoom-card visits-photo" href="assets/images/visitas/visita-1257.webp" aria-haspopup="dialog" aria-controls="visits-lightbox">
             <img src="assets/images/visitas/visita-1257.webp" width="960" height="1440" alt="Demostración de los accesorios de un equipo portátil" data-i18n-alt="about.visit1257Alt" loading="lazy" decoding="async">
           </a>
-          <a class="img-zoom-card visits-photo" href="assets/images/visitas/visita-1306.webp" target="_blank" rel="noopener">
+          <a class="img-zoom-card visits-photo" href="assets/images/visitas/visita-1306.webp" aria-haspopup="dialog" aria-controls="visits-lightbox">
             <img src="assets/images/visitas/visita-1306.webp" width="960" height="1440" alt="Visitantes frente a una máquina industrial" data-i18n-alt="about.visit1306Alt" loading="lazy" decoding="async">
           </a>
-          <a class="img-zoom-card visits-photo" href="assets/images/visitas/visita-1356.webp" target="_blank" rel="noopener">
+          <a class="img-zoom-card visits-photo" href="assets/images/visitas/visita-1356.webp" aria-haspopup="dialog" aria-controls="visits-lightbox">
             <img src="assets/images/visitas/visita-1356.webp" width="1440" height="960" alt="Grupo observando un equipo durante una visita" data-i18n-alt="about.visit1356Alt" loading="lazy" decoding="async">
           </a>
-          <a class="img-zoom-card visits-photo" href="assets/images/visitas/visita-1441.webp" target="_blank" rel="noopener">
+          <a class="img-zoom-card visits-photo" href="assets/images/visitas/visita-1441.webp" aria-haspopup="dialog" aria-controls="visits-lightbox">
             <img src="assets/images/visitas/visita-1441.webp" width="960" height="1440" alt="Revisión de una pieza metálica sobre la mesa de trabajo" data-i18n-alt="about.visit1441Alt" loading="lazy" decoding="async">
           </a>
-          <a class="img-zoom-card visits-photo" href="assets/images/visitas/visita-1462.webp" target="_blank" rel="noopener">
+          <a class="img-zoom-card visits-photo" href="assets/images/visitas/visita-1462.webp" aria-haspopup="dialog" aria-controls="visits-lightbox">
             <img src="assets/images/visitas/visita-1462.webp" width="960" height="1440" alt="Asesoría junto al control de una cortadora" data-i18n-alt="about.visit1462Alt" loading="lazy" decoding="async">
           </a>
         </div>
@@ -390,15 +390,16 @@
   </a>
 
   <!-- Modal Lightbox para Vista Ampliada (Zoom) -->
-  <div id="lightbox-modal" class="lightbox-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Visualizador de imagen en alta resolución" data-i18n-aria="lightbox.aria">
+  <div id="visits-lightbox" class="lightbox-modal visits-lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Visualizador de imagen en alta resolución" data-i18n-aria="lightbox.aria">
     <div class="lightbox-content">
-      <button class="lightbox-close-btn" id="lightbox-close-btn" aria-label="Cerrar vista ampliada" data-i18n-aria="lightbox.closeAria">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      <button class="lightbox-close-btn" type="button">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        <span data-i18n="about.visitsClose">Cerrar</span>
       </button>
-      <img id="lightbox-img" src="" alt="Imagen ampliada" data-i18n-alt="lightbox.imgAlt">
+      <img alt="">
     </div>
   </div>
 
-  <script defer src="js/main.js?v=20261222-visitas"></script>
+  <script defer src="js/main.js?v=20261228-visitas-lightbox"></script>
 </body>
 </html>

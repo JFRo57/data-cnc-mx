@@ -3101,6 +3101,33 @@ video.gallery-main-media {
   object-fit: contain;
 }
 
+.visits-lightbox {
+  padding: 1rem;
+}
+
+.visits-lightbox .lightbox-content {
+  max-width: 100%;
+}
+
+.visits-lightbox .lightbox-close-btn {
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 1;
+  gap: 0.4rem;
+  width: auto;
+  height: auto;
+  min-height: 44px;
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  background: #0a0e17;
+  font: inherit;
+  font-weight: 600;
+}
+
+.visits-lightbox .lightbox-close-btn:hover {
+  background: #ffffff;
+}
+
 @media (min-width: 768px) {
   .visits-gallery {
     grid-template-columns: repeat(4, minmax(0, 1fr));
