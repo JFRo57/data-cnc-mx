@@ -36,7 +36,7 @@
 
   <!-- Estilos CSS y Precarga LCP -->
   <link rel="preload" as="image" href="assets/images/soldadora-rl-studio.jpg" fetchpriority="high">
-  <link rel="stylesheet" href="css/style.css?v=20261207-guarantee-transparent">
+  <link rel="stylesheet" href="css/style.css?v=20261228-banner-rail">
   <!-- Marcado Estructurado JSON-LD -->
   <script type="application/ld+json">
   {
@@ -310,6 +310,20 @@
     <section id="inicio" class="hero-showcase" role="region" aria-roledescription="carrusel"
       aria-label="Equipos destacados DATA CNC MX" data-i18n-aria="hero.regionAria">
       <div class="hero-slides-layer" aria-live="polite">
+        <svg class="hero-photo-filters" width="0" height="0" aria-hidden="true" focusable="false">
+          <defs>
+            <filter id="hero-photo-right-edge" x="0" y="0" width="108%" height="100%"
+              primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB">
+              <feOffset in="SourceGraphic" dx="-0.998" x="0" y="0" width="0.002" height="1" result="edge" />
+              <feTile in="edge" x="0.998" y="0" width="0.082" height="1" result="extension" />
+              <feMerge>
+                <feMergeNode in="extension" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+        </svg>
+
         <a id="hero-stage-link" class="hero-stage-link" href="ficha-soldadora-rl.html"
           aria-label="Ver equipo: Soldadora Láser 4 en 2 Serie RL"></a>
 
@@ -324,7 +338,7 @@
           <img src="assets/images/cortadora-4x10-banner.jpg" alt="Cortadora láser de cama plana DATA CNC 5x10" data-i18n-alt="hero.slide1Alt"
             width="1344" height="756" loading="lazy" decoding="async">
         </figure>
-        <figure class="hero-slide hero-slide--right" data-slide-index="2" aria-hidden="true"
+        <figure class="hero-slide hero-slide--ra" data-slide-index="2" aria-hidden="true"
           aria-label="3 de 5: Soldadora láser Serie RA" data-i18n-aria="hero.slide2Aria">
           <img src="assets/images/soldadora-ra-studio.jpg"
             alt="Soldadora láser portátil DATA CNC Serie RA refrigerada por aire" data-i18n-alt="hero.slide2Alt"
@@ -336,7 +350,7 @@
             alt="Compresor de aire de tornillo rotativo DATA CNC 15 kW 16 bar con secador refrigerativo y tanque acumulador" data-i18n-alt="hero.slide3Alt"
             width="2752" height="1536" loading="lazy" decoding="async">
         </figure>
-        <figure class="hero-slide hero-slide--right hero-slide--flame" data-slide-index="4" aria-hidden="true"
+        <figure class="hero-slide hero-slide--flame" data-slide-index="4" aria-hidden="true"
           aria-label="5 de 5: Pintura electrostática y hornos" data-i18n-aria="hero.slide4Aria">
           <img src="assets/images/pintura-electrostatica-studio.jpg"
             alt="Equipo de pintura electrostática DATA Flame" data-i18n-alt="hero.slide4Alt"
