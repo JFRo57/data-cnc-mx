@@ -2545,6 +2545,14 @@ video.gallery-main-media {
   scroll-behavior: smooth;
   scroll-snap-type: x proximity;
   -webkit-overflow-scrolling: touch;
+  scrollbar-color: transparent transparent;
+}
+
+.gallery-thumbs-strip::-webkit-scrollbar,
+.gallery-thumbs-strip::-webkit-scrollbar-button,
+.gallery-thumbs-strip::-webkit-scrollbar-track,
+.gallery-thumbs-strip::-webkit-scrollbar-thumb {
+  background: transparent;
 }
 
 .gallery-thumb-btn.is-hidden-cat {
