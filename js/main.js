@@ -413,6 +413,9 @@ const EN_HOME_I18N = {
   'about.galTitle': 'Technology & shop-floor results',
   'about.galDesc': 'Explore views of our equipment and weld seams. Book a visit to tour our showroom in CDMX.',
 
+  'about.visitsTitle': 'Technical visits and demonstrations',
+  'about.visitsDesc': 'See how we explain our equipment, review sample parts and provide guidance in the workshop.',
+
   // contacto.html
   'cont.sub': 'Direct Assistance',
   'cont.title': 'Contact, Machinery & Service Quotes',
@@ -794,6 +797,14 @@ const EN_HOME_ATTR_I18N = {
     'fcut.mainAlt': 'Full view of the 5x10 flatbed laser cutter',
     'fcomp.mainAlt': 'DATA CNC 15 kW 16 bar rotary screw compressor with dryer and receiver tank',
     'fflame.mainAlt': 'DATA Flame electrostatic powder coating equipment',
+    'about.visit1679Alt': 'Group looking at a metal part during a demonstration',
+    'about.visit1021Alt': 'Equipment walkthrough in the workshop',
+    'about.visit1191Alt': 'Participants looking at equipment controls',
+    'about.visit1257Alt': 'Demonstration of accessories for portable equipment',
+    'about.visit1306Alt': 'Visitors in front of an industrial machine',
+    'about.visit1356Alt': 'Group looking at a machine during a visit',
+    'about.visit1441Alt': 'Review of a metal part at the workbench',
+    'about.visit1462Alt': 'Guidance at a cutting machine control panel',
     'lightbox.imgAlt': 'Zoomed image'
   }
 };

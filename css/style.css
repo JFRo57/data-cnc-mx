@@ -3069,6 +3069,36 @@ video.gallery-main-media {
   transform: scale(1.06) !important;
 }
 
+#visitas {
+  scroll-margin-top: var(--header-height);
+}
+
+.visits-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.75rem, 2vw, 1.5rem);
+}
+
+.visits-photo {
+  display: block;
+  border-radius: var(--radius-md);
+  background: var(--bg-secondary);
+}
+
+.visits-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 3;
+  object-fit: contain;
+}
+
+@media (min-width: 768px) {
+  .visits-gallery {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
 
 /* ==========================================================================
    SELECTOR DE TEMA INTERACTIVO (CLARO / OSCURO)
