@@ -3103,10 +3103,64 @@ video.gallery-main-media {
 
 .visits-lightbox {
   padding: 1rem;
+  overflow: hidden;
 }
 
 .visits-lightbox .lightbox-content {
   max-width: 100%;
+}
+
+.visits-lightbox img {
+  user-select: none;
+  touch-action: pinch-zoom;
+  transition-property: none;
+}
+
+.visits-lightbox img.is-zoomed {
+  cursor: grab;
+}
+
+.visits-lightbox img.is-panning {
+  cursor: grabbing;
+}
+
+.visits-zoom-controls {
+  position: absolute;
+  bottom: 0.75rem;
+  left: 50%;
+  z-index: 1;
+  display: flex;
+  gap: 0.35rem;
+  transform: translateX(-50%);
+}
+
+.visits-zoom-controls button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  background: #0a0e17;
+  color: #ffffff;
+  font: inherit;
+  font-size: 1.35rem;
+  cursor: pointer;
+}
+
+.visits-zoom-controls button[aria-disabled="true"] {
+  color: #a7aab1;
+  cursor: default;
+}
+
+.visits-zoom-controls button:not([aria-disabled="true"]):hover {
+  background: #ffffff;
+  color: #000000;
+}
+
+.visits-zoom-controls button:focus-visible {
+  outline: 3px solid #d8eadf;
+  outline-offset: 2px;
 }
 
 .visits-lightbox .lightbox-close-btn {

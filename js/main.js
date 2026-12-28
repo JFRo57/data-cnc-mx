@@ -768,6 +768,8 @@ const EN_HOME_ATTR_I18N = {
     'fflame.th2Aria': 'Illustration of an industrial finishing line',
     'ficha.sideAria': 'Quote and datasheet actions',
     'wa.aria': 'Contact DATA CNC MX on WhatsApp',
+    'about.visitsZoomIn': 'Zoom in',
+    'about.visitsZoomOut': 'Zoom out',
     'lightbox.aria': 'High-resolution image viewer',
     'lightbox.closeAria': 'Close zoomed view'
   },
@@ -2851,12 +2853,15 @@ function initVisitsGallery() {
   if (!lightbox) return;
 
   const lightboxImage = lightbox.querySelector('img');
+  const resetZoom = initVisitsPhotoZoom(lightbox, lightboxImage);
+
   document.querySelectorAll('.visits-gallery .visits-photo').forEach(photo => {
     photo.addEventListener('click', event => {
       if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
       event.preventDefault();
       lightboxImage.src = photo.href;
       lightboxImage.alt = photo.querySelector('img').alt;
+      resetZoom();
       openModal(lightbox, photo);
     });
   });
@@ -2865,6 +2870,89 @@ function initVisitsGallery() {
   lightbox.addEventListener('click', event => {
     if (event.target === lightbox) closeModal(lightbox);
   });
+}
+
+function initVisitsPhotoZoom(lightbox, image) {
+  const zoomIn = lightbox.querySelector('[data-visits-zoom="in"]');
+  const zoomOut = lightbox.querySelector('[data-visits-zoom="out"]');
+  const maxZoom = 4;
+  const buttonStep = 0.25;
+  let scale = 1;
+  let x = 0;
+  let y = 0;
+  let pan = null;
+
+  function renderZoom() {
+    // Keep the fitted photo area covered as the enlarged image moves.
+    const limitX = image.offsetWidth * (scale - 1) / 2;
+    const limitY = image.offsetHeight * (scale - 1) / 2;
+    x = Math.max(-limitX, Math.min(limitX, x));
+    y = Math.max(-limitY, Math.min(limitY, y));
+    image.style.transform = `translate(${x}px, ${y}px) scale(${scale})`;
+  }
+
+  function stopPan(event) {
+    if (!pan || (event && event.pointerId !== pan.pointerId)) return;
+    const pointerId = pan.pointerId;
+    pan = null;
+    image.classList.remove('is-panning');
+    if (image.hasPointerCapture(pointerId)) image.releasePointerCapture(pointerId);
+  }
+
+  function setZoom(nextScale, anchorX = 0, anchorY = 0) {
+    const zoom = Math.max(1, Math.min(maxZoom, nextScale));
+    const ratio = zoom / scale;
+    x = anchorX + (x - anchorX) * ratio;
+    y = anchorY + (y - anchorY) * ratio;
+    scale = zoom;
+
+    if (scale === 1) stopPan();
+    image.classList.toggle('is-zoomed', scale > 1);
+    zoomIn.setAttribute('aria-disabled', String(scale === maxZoom));
+    zoomOut.setAttribute('aria-disabled', String(scale === 1));
+    renderZoom();
+  }
+
+  zoomIn.addEventListener('click', () => setZoom(scale + buttonStep));
+  zoomOut.addEventListener('click', () => setZoom(scale - buttonStep));
+
+  image.addEventListener('wheel', event => {
+    if (event.ctrlKey || event.metaKey || event.deltaY === 0) return;
+    event.preventDefault();
+    const { left, top, width, height } = lightbox.getBoundingClientRect();
+    let wheelDistance = event.deltaY;
+    if (event.deltaMode === WheelEvent.DOM_DELTA_LINE) wheelDistance *= 16;
+    if (event.deltaMode === WheelEvent.DOM_DELTA_PAGE) wheelDistance *= height;
+    setZoom(
+      scale * Math.exp(-wheelDistance * 0.002),
+      event.clientX - left - width / 2,
+      event.clientY - top - height / 2
+    );
+  }, { passive: false });
+
+  image.addEventListener('pointerdown', event => {
+    if (scale === 1 || !event.isPrimary || event.button !== 0) return;
+    event.preventDefault();
+    pan = { pointerId: event.pointerId, x: event.clientX, y: event.clientY };
+    image.setPointerCapture(event.pointerId);
+    image.classList.add('is-panning');
+  });
+
+  image.addEventListener('pointermove', event => {
+    if (!pan || event.pointerId !== pan.pointerId) return;
+    x += event.clientX - pan.x;
+    y += event.clientY - pan.y;
+    pan.x = event.clientX;
+    pan.y = event.clientY;
+    renderZoom();
+  });
+
+  image.addEventListener('pointerup', stopPan);
+  image.addEventListener('pointercancel', stopPan);
+  image.addEventListener('lostpointercapture', stopPan);
+  new ResizeObserver(renderZoom).observe(image);
+
+  return () => setZoom(1);
 }
 
 function initProductGallery() {

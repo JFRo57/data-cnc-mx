@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261228-visitas-lightbox">
+  <link rel="stylesheet" href="css/style.css?v=20261228-visitas-zoom">
   <!-- Detección y Aplicación Inmediata de Tema e Idioma (Zero-Flash) -->
   <script>
     (function () {
@@ -396,10 +396,14 @@
         <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
         <span data-i18n="about.visitsClose">Cerrar</span>
       </button>
-      <img alt="">
+      <img alt="" draggable="false">
+      <div class="visits-zoom-controls">
+        <button type="button" data-visits-zoom="out" aria-label="Alejar" data-i18n-aria="about.visitsZoomOut" aria-disabled="true">−</button>
+        <button type="button" data-visits-zoom="in" aria-label="Acercar" data-i18n-aria="about.visitsZoomIn">+</button>
+      </div>
     </div>
   </div>
 
-  <script defer src="js/main.js?v=20261228-visitas-lightbox"></script>
+  <script defer src="js/main.js?v=20261228-visitas-zoom"></script>
 </body>
 </html>
